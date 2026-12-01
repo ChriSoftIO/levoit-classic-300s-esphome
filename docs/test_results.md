@@ -1,11 +1,14 @@
 # Resultados de compilación y pruebas
 
 **Fecha:** 2026-12-01 (CET)
-**Versión del componente:** `0.1.0`
+**Versión del componente:** `0.1.1`
 **Entorno:** ESPHome 2026.11.1, Python 3.13, host Linux (contenedor Hermes), toolchain ESP32.
 
-> **Aviso:** no se ha flasheado ningún humidificador ni se ha realizado ninguna
-> prueba física. Los resultados de abajo son de host, simulación y compilación.
+> **Aviso:** no se ha capturado el UART real ni se ha flasheado el aparato desde
+> este entorno. El usuario ha realizado una primera prueba física básica; el
+> arreglo de humedad objetivo de 0.1.1 está validado en host/simulador, pero
+> queda pendiente de confirmación en el aparato. Los resultados de abajo son de
+> host, simulación y compilación.
 
 ## 1. Configuración YAML
 

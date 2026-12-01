@@ -69,3 +69,11 @@ else
   echo "HOST TEST: FAIL (no status frame decoded)" >&2
   exit 1
 fi
+
+if grep -q "Target humidity set to 55% in AUTO mode" "$RUN_LOG" &&
+   grep -q "ACK for auto_mode (0x4080)" "$RUN_LOG"; then
+  echo "TARGET TEST: PASS (target humidity sent as 0x4080 in AUTO)"
+else
+  echo "TARGET TEST: FAIL (target humidity was not sent as 0x4080)" >&2
+  exit 1
+fi

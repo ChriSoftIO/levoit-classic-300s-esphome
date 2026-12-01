@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.1] — 2026-12-01
+
+Corrección del control de humedad objetivo detectada en la primera prueba física.
+
+### Corregido
+
+- El `number` de humedad objetivo ya no envía `0xA2E8` en AUTO/SLEEP: usa el
+  comando de modo con la banda de histéresis (`0x4080` en AUTO, `0x4082` en
+  SLEEP), que es el que usa el firmware original para fijar el objetivo.
+- Se rechaza el cambio con un log explícito si el aparato está apagado, en
+  MANUAL, sin agua o sin el primer STATUS; el número vuelve al valor reportado.
+- Un NACK del MCU restaura el último objetivo recibido en el STATUS en lugar de
+  dejar un valor optimista en Home Assistant.
+- Nuevo log de aceptación: `Target humidity set to N% in AUTO/SLEEP mode`.
+
 ## [0.1.0] — 2026-12-01
 
 Primer prototipo funcional del componente externo `levoit_classic_300s`.

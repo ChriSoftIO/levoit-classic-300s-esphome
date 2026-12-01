@@ -9,6 +9,7 @@ compile*.log
 clean.log
 pip.log
 ghidra_run.log
+ghidra_export.log
 
 # Ghidra project (large, local only)
 ghidra_project/

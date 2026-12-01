@@ -18,6 +18,22 @@
 | GPIO1 | Salida | UART0 TX (consola/Log o A5) | UART | Alta | UART0 inicializada en `0x40080f58` | **Media** (UART0 existe; uso no confirmado) |
 | GPIO3 | Entrada | UART0 RX (consola/Log o A5) | UART | Flotante/alta | UART0 inicializada en `0x40080f58` | **Media** (UART0 existe; uso no confirmado) |
 
+## Implementación de `uart_set_pin` localizada
+
+En el análisis del IROM se localizó una función compatible con `uart_set_pin` en
+`0x40132364`:
+
+- Valida `uart_num < 3` y los rangos de pin (`<= 39`, `<= 33`).
+- Llama a `gpio_matrix_out` (`0x40009f0c`) para TX/RTS y a `gpio_matrix_in`
+  (`0x40009edc`) para RX/CTS.
+- Usa la tabla de señales UART en `0x3f41c600`.
+
+Sin embargo, **no se ha encontrado ninguna llamada ni puntero a `0x40132364`** en
+el dump. Esto indica que esa copia de `uart_set_pin` no se usa, o que la
+configuración de pines se hace en ROM o por defecto. Por tanto, no se puede
+confirmar que el enlace A5 use GPIO16/17; también es posible que use los pines por
+defecto de UART0 (GPIO1/3) o que el módulo tenga la conexión en otro pin.
+
 ## Lo que **no** está confirmado
 
 - No se ha identificado ningún GPIO del ESP32 que controle directamente el ventilador,

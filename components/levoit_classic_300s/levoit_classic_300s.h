@@ -36,7 +36,7 @@ namespace esphome {
 namespace levoit_classic_300s {
 
 /// Version reported in the boot log and in the diagnostic text sensor.
-static constexpr const char *COMPONENT_VERSION = "0.1.0";
+static constexpr const char *COMPONENT_VERSION = "0.1.1";
 
 /// Work modes reported by the MCU in status byte p[16].
 enum class WorkMode : uint8_t {
@@ -133,7 +133,7 @@ class LevoitClassic300S : public Component, public uart::UARTDevice {
   void set_stop_at_target(bool on);
   void set_timer_logo(bool on);
   void set_manual_level(uint8_t level);           // 1..9
-  void set_target_humidity(uint8_t percent);      // 30..80, command 0xA2E8
+  bool set_target_humidity(uint8_t percent);      // 30..80; AUTO/SLEEP only
   void set_auto_target(uint8_t percent);          // 30..80, command 0x4080
   void set_sleep_target(uint8_t percent);         // 30..80, command 0x4082
   void set_mode(WorkMode mode, uint8_t target_or_level);
@@ -222,6 +222,7 @@ class LevoitClassic300S : public Component, public uart::UARTDevice {
 
   // ---- state publishing --------------------------------------------------
   void publish_status_();
+  void publish_target_humidity_();
   void publish_diagnostics_();
   void update_run_hours_();
   void update_comm_state_();
@@ -274,6 +275,7 @@ class LevoitClassic300S : public Component, public uart::UARTDevice {
 
   // ---- decoded appliance state ------------------------------------------
   bool power_state_{false};
+  bool reported_power_state_{false};
   bool tank_removed_{false};
   bool water_empty_{false};
   bool target_stop_active_{false};
@@ -281,9 +283,11 @@ class LevoitClassic300S : public Component, public uart::UARTDevice {
   bool mist_active_{false};
   bool stop_at_target_state_{false};
   uint8_t target_humidity_{0};
+  uint8_t reported_target_humidity_{0};
   uint8_t current_humidity_{0};
   int8_t temperature_c_{0};
   WorkMode work_mode_{WorkMode::UNKNOWN};
+  WorkMode reported_work_mode_{WorkMode::UNKNOWN};
   uint8_t output_level_{0};
   uint8_t manual_level_{5};
   uint8_t auto_target_{45};

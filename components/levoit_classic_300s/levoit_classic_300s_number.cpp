@@ -42,18 +42,18 @@ void LevoitClassic300SNumber::control(float value) {
   const int rounded = static_cast<int>(std::lround(value));
 
   switch (this->type_) {
-    case NumberType::TARGET_HUMIDITY:
-      if (rounded < 30) {
-        this->publish_state(30.0f);
-        this->parent_->set_target_humidity(30);
-      } else if (rounded > 80) {
-        this->publish_state(80.0f);
-        this->parent_->set_target_humidity(80);
-      } else {
-        this->publish_state(static_cast<float>(rounded));
-        this->parent_->set_target_humidity(static_cast<uint8_t>(rounded));
+    case NumberType::TARGET_HUMIDITY: {
+      int target = rounded;
+      if (target < 30) {
+        target = 30;
+      } else if (target > 80) {
+        target = 80;
       }
+      const bool accepted = this->parent_->set_target_humidity(static_cast<uint8_t>(target));
+      this->publish_state(accepted ? static_cast<float>(target)
+                                   : static_cast<float>(this->parent_->target_humidity()));
       break;
+    }
 
     case NumberType::TIMER_MINUTES:
       if (rounded < 0) {

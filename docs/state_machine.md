@@ -154,6 +154,11 @@ setup()
 | SLEEP | `0x4082` | `TT LL HH 09 05 01` |
 
 - `set_mode()` envía primero `sync_preamble` (`0xA129`).
+- El cambio de humedad objetivo del `number` también envía `sync_preamble` y
+  después `0x4080`/`0x4082` con la banda; no usa `0xA2E8` en AUTO/SLEEP.
 - El componente guarda `auto_target_`, `manual_level_` y `sleep_target_` para
   reutilizarlos al cambiar de modo.
+- Si el aparato está apagado, en MANUAL, sin agua o aún no ha llegado el primer
+  STATUS, el cambio de objetivo se rechaza y el `number` vuelve al valor del
+  último STATUS. Un NACK también restaura ese valor.
 - La semántica exacta de los bytes `09 05 01` no está decodificada.

@@ -6,10 +6,12 @@ El ESP32 habla por UART con el microcontrolador SinOne SC92F84A del aparato medi
 el protocolo propietario **A5**; el MCU conserva los interlocks de seguridad y el
 ESPHome expone el estado y los controles en Home Assistant.
 
-> **Estado:** prototipo `0.1.0`. El componente compila para ESP32, pasa las pruebas
-> de host contra un simulador del MCU y valida la configuración YAML. **No se ha
-> flasheado ningún dispositivo físico ni se ha capturado el UART real**: los pines,
-> niveles eléctricos y algunos comandos siguen pendientes de verificación física.
+> **Estado:** prototipo `0.1.1`. El componente compila para ESP32, pasa las pruebas
+> de host contra un simulador del MCU y valida la configuración YAML. Hay una
+> primera prueba física básica del usuario; el control de humedad objetivo se ha
+> corregido para usar el comando de modo en AUTO/SLEEP. **No se ha capturado aún
+> el UART real**: los pines, niveles eléctricos y algunos comandos siguen
+> pendientes de verificación física.
 
 ## Contenido
 
@@ -102,8 +104,8 @@ Ver `docs/safety.md` para el detalle y las limitaciones.
 ## Repositorio y release
 
 - **Gitea:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- **Release v0.1.0:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.1.0`
-- **ZIP:** `dist/levoit-classic-300s-esphome-0.1.0.zip`
+- **Release v0.1.1:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.1.1`
+- **ZIP:** `dist/levoit-classic-300s-esphome-0.1.1.zip`
 - **SHA-256:** en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP no contiene el firmware propietario, el dump, las particiones, el proyecto
   Ghidra ni credenciales; ese material se mantiene en privado en el entorno de análisis.

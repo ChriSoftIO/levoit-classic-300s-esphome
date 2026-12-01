@@ -141,6 +141,11 @@ confianza baja**: los pines UART (GPIO16/17 para ESP32-SOLO, GPIO18/19 para
 ESP32-C3) proceden de documentación de terceros, no de mediciones ni del firmware.
 No se debe asumir el pinout sin continuidad y captura UART.
 
+Se localizó una implementación de `uart_set_pin` en `0x40132364` (valida pines y
+llama a `gpio_matrix_out/in`), pero **no se encontró ninguna llamada ni puntero a
+esa función** en el dump; la configuración de pines pudo hacerse en ROM o usar los
+pines por defecto. Por tanto, el pinout sigue pendiente.
+
 ## 5. Protocolo A5
 
 ### 5.1. Capa física

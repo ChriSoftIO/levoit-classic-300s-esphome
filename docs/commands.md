@@ -9,7 +9,7 @@ comparte con el ACK/reply. El checksum se calcula automáticamente con
 | Comando | Código | Payload | Ejemplo de trama | Respuesta esperada | Efecto en el STATUS | Confianza |
 |---|---|---|---|---|---|---|
 | Power | `0xA000` | `00` off / `01` on | `A5 22 01 05 00 90 01 00 A0 00 01` | ACK corto | Byte 7 | **Alta** |
-| Humedad objetivo | `0xA2E8` | `00 TT` (30–80) | `A5 22 01 06 00 6F 01 E8 A2 00 00 37` (55 %) | ACK corto | Byte 13 | **Alta** |
+| Humedad objetivo | `0xA2E8` | `00 TT` (30–80) | `A5 22 01 06 00 6F 01 E8 A2 00 00 37` (55 %) | ACK corto | Byte 13 | **Alta** (trama); **no usado por el componente** (ver nota) |
 | Luz nocturna | `0xA003` | `01 BB` (0–100) | `A5 22 01 06 00 5A 01 03 A0 00 01 32` (50 %) | ACK corto | Byte 18 | **Alta** |
 | Pantalla | `0xA105` | `00` off / `64` on | `A5 22 01 05 00 27 01 05 A1 00 64` | ACK corto; NACK `0x34` con valores intermedios | Byte 11 | **Alta** (ON/OFF); **media** (NACK) |
 | Modo manual / nivel | `0xA260` | `00 01 LL` (1–9) | `A5 22 01 07 00 27 01 60 A2 00 00 01 05` (nivel 5) | ACK corto | Bytes 16/17 | **Alta** |
@@ -19,6 +19,14 @@ comparte con el ACK/reply. El checksum se calcula automáticamente con
 | Icono de temporizador | `0xA26A` | `00` off / `01` on | `A5 22 01 05 00 24 01 6A A2 00 01` | ACK corto | Sin byte propio; icono del display | **Alta** (comando); **media** (temporizador local) |
 | Consultar estado | `0x4084` | — | `A5 22 01 04 00 6E 01 84 40 00` | `A5-12 len=20` (STATUS) | Todo el STATUS | **Alta** |
 | Sync preamble | `0xA129` | `01 00 00 00 00 00` | `A5 22 04 0A 00 5E 01 29 A1 00 01 00 00 00 00 00` | ACK corto | — | **Alta** (comando); **baja** (propósito) |
+
+> **Humedad objetivo en el componente (v0.1.1):** el firmware original no usa
+> `0xA2E8` para los cambios de objetivo del usuario. En AUTO y SLEEP el objetivo
+> viaja en el comando de modo (`0x4080`/`0x4082`) con la banda `TT LL HH 09 05 01`.
+> El componente sigue esa ruta y rechaza el cambio si el aparato está apagado, en
+> MANUAL o sin agua. `0xA2E8` queda documentado como comando de bajo nivel, pero
+> no se envía desde el `number`. La restricción de MANUAL/apagado está respaldada
+> por las cadenas del firmware original, no por una traza física propia.
 
 ## Comandos de fábrica no expuestos
 
