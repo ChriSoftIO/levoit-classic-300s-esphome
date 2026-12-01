@@ -84,3 +84,10 @@ else
   echo "MANUAL TARGET TEST: FAIL (target was not stored in MANUAL)" >&2
   exit 1
 fi
+
+if grep -q "3C 37 41" "$RUN_LOG"; then
+  echo "MANUAL->AUTO TARGET TEST: PASS (stored target applied when switching to AUTO)"
+else
+  echo "MANUAL->AUTO TARGET TEST: FAIL (stored target was not applied in AUTO)" >&2
+  exit 1
+fi

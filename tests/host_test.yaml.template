@@ -101,7 +101,7 @@ script:
     then:
       - delay: 2s
       - switch.turn_on: power_switch
-      - delay: 2s
+      - delay: 4s
       - number.set:
           id: target_number
           value: 55
@@ -116,6 +116,10 @@ script:
       - number.set:
           id: target_number
           value: 60
+      - delay: 2s
+      - select.set:
+          id: mode_select
+          option: "AUTO"
 
 interval:
   - interval: 1s

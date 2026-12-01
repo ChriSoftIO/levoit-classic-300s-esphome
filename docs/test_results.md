@@ -57,16 +57,20 @@ sensores.
 ## 4. Integración host contra el simulador
 
 ```text
-$ tests/run_host_test.sh 8
+$ tests/run_host_test.sh 12
 ...
-[22:27:51][I][levoit_classic_300s:706]: Target humidity set to 55% in AUTO mode
-[22:27:51][D][levoit_classic_300s:447]: TX id=7 len=10 frame=A5 22 07 0A 00 B2 01 80 40 00 37 32 3C 09 05 01
-[22:27:51][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=7
+[22:38:46][I][levoit_classic_300s:706]: Target humidity set to 55% in AUTO mode
+[22:38:46][D][levoit_classic_300s:447]: TX id=8 len=10 frame=A5 22 08 0A 00 B1 01 80 40 00 37 32 3C 09 05 01
+[22:38:46][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=8
 ...
-[22:27:53][I][levoit_classic_300s:683]: Target humidity stored: 60% (MANUAL mode does not use it; will apply in AUTO/SLEEP)
+[22:38:48][I][levoit_classic_300s:683]: Target humidity stored: 60% (MANUAL mode does not use it; will apply in AUTO/SLEEP)
+...
+[22:38:50][D][levoit_classic_300s:447]: TX id=16 len=10 frame=A5 22 10 0A 00 9A 01 80 40 00 3C 37 41 09 05 01
+[22:38:50][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=16
 HOST TEST: PASS (status frame received and decoded)
 TARGET TEST: PASS (target humidity sent as 0x4080 in AUTO)
 MANUAL TARGET TEST: PASS (target stored in MANUAL without sending)
+MANUAL->AUTO TARGET TEST: PASS (stored target applied when switching to AUTO)
 ```
 
 - El binario host se ejecuta contra `tools/mcu_simulator.py` por PTY.
