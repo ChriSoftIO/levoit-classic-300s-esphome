@@ -125,8 +125,8 @@ Ver `docs/safety.md` para el detalle y las limitaciones.
 ## Repositorio y release
 
 - **Gitea:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- **Release v0.2.0:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.2.0`
-- **ZIP:** `dist/levoit-classic-300s-esphome-0.2.0.zip`
+- **Release v0.3.0:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.3.0`
+- **ZIP:** `dist/levoit-classic-300s-esphome-0.3.0.zip`
 - **SHA-256:** en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP no contiene el firmware propietario, el dump, las particiones, el proyecto
   Ghidra ni credenciales; ese material se mantiene en privado en el entorno de análisis.

@@ -345,7 +345,7 @@ Los detalles y las salidas exactas están en `docs/test_results.md`.
   estados, seguridad, flasheo, recuperación, pendientes, resultados).
 - Repositorio Gitea:
   `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- Release `v0.2.0` con ZIP y `SHA256SUMS`.
+- Release `v0.3.0` con ZIP y `SHA256SUMS`.
 - El firmware propietario, el dump, las particiones, el desensamblado y el proyecto
   Ghidra **no** se distribuyen; permanecen en el entorno privado de análisis.
 

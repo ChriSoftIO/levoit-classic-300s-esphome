@@ -203,8 +203,8 @@ ejecutada.
 ## Publicación
 
 - Repositorio Gitea: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.2.0`
-- ZIP: `dist/levoit-classic-300s-esphome-0.2.0.zip`
+- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.3.0`
+- ZIP: `dist/levoit-classic-300s-esphome-0.3.0.zip`
 - SHA-256 del ZIP: en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP **no** incluye el dump, las particiones, el desensamblado, el proyecto Ghidra
   ni credenciales; ese material permanece en `/root/levoit/firmware_analysis/` y
