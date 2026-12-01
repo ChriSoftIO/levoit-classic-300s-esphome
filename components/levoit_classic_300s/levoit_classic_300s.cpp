@@ -82,8 +82,13 @@ void LevoitClassic300S::setup() {
 }
 
 void LevoitClassic300S::loop() {
-  uint8_t byte;
-  while (this->read_byte(&byte)) {
+  // Only read when bytes are actually buffered: UARTComponent::read_byte() waits
+  // up to 100 ms for a byte if none is available, which would block the loop.
+  while (this->available() > 0) {
+    uint8_t byte;
+    if (!this->read_byte(&byte)) {
+      break;
+    }
     this->handle_incoming_byte_(byte);
   }
 

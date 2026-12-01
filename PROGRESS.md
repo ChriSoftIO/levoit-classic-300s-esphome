@@ -162,6 +162,7 @@ ejecutada.
 - El primer arranque podía encolar un power-on antes del primer STATUS; se añadió el lockout de arranque.
 - El `light` enviaba un comando por cada paso de transición; se corrigió usando `remote_values` y deduplicación.
 - `query_status` se marcaba como timeout aunque llegara el STATUS; se corrigió limpiando `pending_` al recibir el STATUS completo.
+- El `loop()` llamaba a `read_byte()` sin comprobar `available()`; `UARTComponent::read_byte()` espera hasta 100 ms si no hay byte, lo que producía el aviso `took a long time for an operation (101 ms)`. Se corrigió leyendo solo cuando `available() > 0`; el aviso desapareció en host.
 
 ## Decisiones técnicas
 
@@ -186,8 +187,8 @@ ejecutada.
 | Compilación ESP32 | `esphome compile examples/levoit_classic_300s.yaml` | `INFO Successfully compiled program.` |
 | Tests C++ | `g++ -std=c++17 -Wall -Wextra tests/test_a5_protocol.cpp` | `All A5 protocol tests passed` |
 | Tests Python | `python3 -m unittest discover -s tests -p "test_*.py" -v` | 13/13 OK |
-| Integración host | `tests/run_host_test.sh 8` | `HOST TEST: PASS` |
-| Seguridad agua vacía | `tests/run_host_test_safety.sh 8` | `SAFETY TEST: PASS` |
+| Integración host | `tests/run_host_test.sh 8` | `HOST TEST: PASS` (sin aviso de bloqueo) |
+| Seguridad agua vacía | `tests/run_host_test_safety.sh 8` | `SAFETY TEST: PASS` (sin aviso de bloqueo) |
 | Configuración YAML debug | `esphome config examples/levoit_debug.yaml` | `INFO Configuration is valid!` |
 | Compilación debug (sin plataformas) | `esphome compile examples/levoit_debug.yaml` | `INFO Successfully compiled program.` |
 | Pruebas físicas | — | Pendientes |

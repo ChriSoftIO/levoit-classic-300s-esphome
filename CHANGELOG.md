@@ -45,13 +45,21 @@ Primer prototipo funcional del componente externo `levoit_classic_300s`.
 - Bloque de funciones `humidifier_uart_*` localizado en `0x4017667c–0x4017717c`;
   opcodes y payloads verificados con el `objdump` oficial de Espressif.
 
+### Corregido
+
+- El `loop()` leía con `read_byte()` sin comprobar `available()`; la implementación
+  de ESPHome espera hasta 100 ms si no hay byte y generaba el aviso
+  `took a long time for an operation (101 ms)`. Ahora solo lee cuando hay datos.
+- Los `.cpp` de plataformas no usadas se compilaban igualmente; se añadieron guardas
+  `USE_LIGHT`, `USE_NUMBER`, `USE_SELECT`, `USE_BUTTON` y `USE_SWITCH`.
+
 ### Validación
 
 - `esphome config`: válida.
-- `esphome compile` para ESP32: correcta.
+- `esphome compile` para ESP32: correcta (build limpio).
 - Tests C++ y Python: correctos.
-- Integración host contra simulador: PASS.
-- Seguridad con depósito vacío: PASS.
+- Integración host contra simulador: PASS, sin aviso de bloqueo.
+- Seguridad con depósito vacío: PASS, sin aviso de bloqueo.
 - Pruebas físicas: pendientes.
 
 ### Limitaciones conocidas

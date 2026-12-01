@@ -22,6 +22,10 @@ MAGIC → TYPE → ID → LEN_LO → LEN_HI → CHECKSUM → PAYLOAD → (dispat
 Si un frame se queda a medias más de 100 ms, se cuenta `rx_timeouts` y se vuelve a
 `MAGIC`.
 
+El `loop()` comprueba `available() > 0` antes de llamar a `read_byte()`: la
+implementación de `UARTComponent::read_byte()` espera hasta 100 ms si no hay byte,
+y sin esa comprobación el componente bloquearía el bucle en cada iteración.
+
 ## 2. Despacho por tipo
 
 | Tipo | Acción |
