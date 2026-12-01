@@ -1,8 +1,8 @@
 # PROGRESS — Levoit Classic 300S / ESPHome
 
-**Versión del componente:** `0.3.0`
+**Versión del componente:** `0.3.1`
 **Fecha de esta actualización:** 2026-12-01
-**Estado global:** prototipo 0.3.0; primera prueba física básica realizada; humedad objetivo corregida y almacenable en cualquier modo; diagnóstico oculto por defecto, slider y selector de luz nocturna (Apagada/Media/Alta); pendiente captura UART y verificación completa.
+**Estado global:** prototipo 0.3.1; primera prueba física básica realizada; humedad objetivo corregida y almacenable en cualquier modo; diagnóstico oculto por defecto, slider y selector de luz nocturna (Apagada/Media/Alta); el ejemplo ya no declara la entidad `light` para no duplicar el control; pendiente captura UART y verificación completa.
 
 ## Fase actual
 
@@ -52,6 +52,7 @@ ejecutada.
 - [x] Crear el repositorio Gitea y publicar la versión 0.1.0 (sin firmware propietario).
 - [x] Publicar la versión 0.2.0 con objetivo en cualquier modo, slider y diagnóstico oculto.
 - [x] Publicar la versión 0.3.0 con selector de luz nocturna.
+- [x] Publicar la versión 0.3.1 con el ejemplo sin entidad `light` duplicada.
 - [x] Exportar el proyecto Ghidra/REA en privado (`firmware_analysis/reports/ghidra_project_Levoit_20261201.zip`).
 
 ## Hallazgos confirmados
@@ -203,8 +204,8 @@ ejecutada.
 ## Publicación
 
 - Repositorio Gitea: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.3.0`
-- ZIP: `dist/levoit-classic-300s-esphome-0.3.0.zip`
+- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.3.1`
+- ZIP: `dist/levoit-classic-300s-esphome-0.3.1.zip`
 - SHA-256 del ZIP: en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP **no** incluye el dump, las particiones, el desensamblado, el proyecto Ghidra
   ni credenciales; ese material permanece en `/root/levoit/firmware_analysis/` y

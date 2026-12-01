@@ -1,7 +1,7 @@
 # Resultados de compilación y pruebas
 
 **Fecha:** 2026-12-01 (CET)
-**Versión del componente:** `0.3.0`
+**Versión del componente:** `0.3.1`
 **Entorno:** ESPHome 2026.11.1, Python 3.13, host Linux (contenedor Hermes), toolchain ESP32.
 
 > **Aviso:** no se ha capturado el UART real ni se ha flasheado el aparato desde
@@ -22,9 +22,9 @@
 ### Ejemplo completo
 
 ```text
-INFO Build Info: config_hash=0x1c4f6ff6 build_time_str=2026-12-01 23:06:58 +0100
-RAM:   [==        ]  24.5% (used 44224 bytes from 180736 bytes)
-Flash: [=====     ]  47.8% (used 876605 bytes from 1835008 bytes)
+INFO Build Info: config_hash=0xca508ff5 build_time_str=2026-12-01 23:27:10 +0100
+RAM:   [==        ]  24.4% (used 44032 bytes from 180736 bytes)
+Flash: [=====     ]  47.1% (used 865029 bytes from 1835008 bytes)
 INFO Successfully compiled program.
 ```
 
@@ -37,7 +37,7 @@ Artefactos:
 ### Diagnóstico pasivo
 
 ```text
-INFO Build Info: config_hash=0xca0416b0 build_time_str=2026-12-01 22:25:01 +0100
+INFO Build Info: config_hash=0xca0416b0 build_time_str=2026-12-01 23:27:14 +0100
 RAM:   [==        ]  24.0% (used 43448 bytes from 180736 bytes)
 Flash: [=====     ]  46.6% (used 855653 bytes from 1835008 bytes)
 INFO Successfully compiled program.
@@ -81,6 +81,8 @@ NIGHT LIGHT PRESET TEST: PASS (selector sent the 100% preset)
 - Se reciben ACK de los comandos y el STATUS de 20 bytes.
 - El selector `night_light_mode` envía `0xA003` con `64` (100 %) y el simulador
   responde con ACK; el STATUS posterior reporta `p[18]=0x64`.
+- La prueba host sigue declarando la plataforma `light` para cubrirla, aunque el
+  ejemplo de producción ya no la declara (el selector es el control principal).
 - El manual oficial del Classic 300S confirma que el botón físico cicla
   **50 %, 100 % y Off**; Taxom confirma que el MCU acepta valores intermedios.
 - **No** aparece el aviso `took a long time for an operation (101 ms)` tras el

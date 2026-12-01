@@ -182,3 +182,5 @@ setup()
   publica el preset más cercano: `0` → Apagada, `1–50` → Media, `51–100` → Alta.
 - El cambio desde el selector envía `0xA003` y publica el índice de forma
   optimista; el STATUS siguiente confirma el nivel real.
+- El ejemplo no declara la plataforma `light`; el selector es el control
+  principal. La plataforma sigue disponible para brillo libre si se declara.

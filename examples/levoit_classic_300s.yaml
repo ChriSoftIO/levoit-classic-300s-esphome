@@ -177,14 +177,16 @@ select:
     type: night_light_mode
     name: "Modo de luz nocturna"
 
-light:
-  - platform: levoit_classic_300s
-    levoit_classic_300s_id: levoit
-    name: "Luz nocturna"
-    id: night_light
-    gamma_correct: 1.0
-    restore_state: none
-    default_transition_length: 0s
+# Opcional: luz nocturna con brillo libre 0-100 %. El select de 3 modos cubre
+# el uso normal; declara este bloque solo si quieres una entidad light adicional.
+#light:
+#  - platform: levoit_classic_300s
+#    levoit_classic_300s_id: levoit
+#    name: "Luz nocturna"
+#    id: night_light
+#    gamma_correct: 1.0
+#    restore_state: none
+#    default_transition_length: 0s
 
 button:
   - platform: levoit_classic_300s

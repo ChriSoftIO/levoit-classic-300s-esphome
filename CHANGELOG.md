@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.1] — 2026-12-01
+
+Limpieza del ejemplo: el selector de 3 modos es el control principal.
+
+### Cambiado
+
+- El ejemplo `examples/levoit_classic_300s.yaml` ya **no declara** la entidad
+  `light` de luz nocturna; el `select` `night_light_mode` (Apagada/Media/Alta)
+  cubre el uso normal y evita un control duplicado en Home Assistant.
+- El bloque `light` queda comentado como opcional para quien quiera brillo libre
+  0–100 %.
+- Sin cambios en el código del componente: la plataforma `light` sigue disponible
+  si se declara.
+
 ## [0.3.0] — 2026-12-01
 
 Control directo de las dos intensidades de la luz nocturna.

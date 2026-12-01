@@ -6,7 +6,7 @@ El ESP32 habla por UART con el microcontrolador SinOne SC92F84A del aparato medi
 el protocolo propietario **A5**; el MCU conserva los interlocks de seguridad y el
 ESPHome expone el estado y los controles en Home Assistant.
 
-> **Estado:** prototipo `0.3.0`. El componente compila para ESP32, pasa las pruebas
+> **Estado:** prototipo `0.3.1`. El componente compila para ESP32, pasa las pruebas
 > de host contra un simulador del MCU y valida la configuración YAML. Hay una
 > primera prueba física básica del usuario; el control de humedad objetivo se ha
 > corregido y ahora se puede guardar en cualquier modo (en MANUAL se aplica al
@@ -68,7 +68,8 @@ El ejemplo en español expone:
 - **Numbers:** humedad objetivo (30–80 %, slider por defecto) y temporizador (minutos).
 - **Selects:** modo (AUTO/MANUAL/SLEEP), intensidad de nebulización (1–9) y modo
   de luz nocturna (Apagada/Media/Alta).
-- **Light:** luz nocturna, solo brillo (0–100 %); permite valores personalizados.
+- **Light (opcional):** luz nocturna, solo brillo (0–100 %); el ejemplo no la
+  declara para no duplicar el control del selector de 3 modos.
 
 Notas de uso:
 
@@ -80,8 +81,9 @@ Notas de uso:
   «Humedad objetivo (reportada)» en el ejemplo y viene oculto por defecto.
 - La luz nocturna tiene dos intensidades según el botón físico: **Media (50 %)** y
   **Alta (100 %)**, además de apagada. El `select` `night_light_mode` permite
-  elegirlas directamente; la entidad `light` sigue aceptando cualquier brillo
-  0–100 % (el MCU acepta valores intermedios).
+  elegirlas directamente; el ejemplo no declara la entidad `light` para no
+  duplicar el control. Si quieres brillo libre 0–100 %, descomenta el bloque
+  `light` del YAML (el MCU acepta valores intermedios).
 - Los sensores y textos de diagnóstico (`comm_state`, `comm_ok`, contadores,
   versión y tramas) vienen **deshabilitados por defecto** en Home Assistant. Se
   activan manualmente desde la entidad.
@@ -125,8 +127,8 @@ Ver `docs/safety.md` para el detalle y las limitaciones.
 ## Repositorio y release
 
 - **Gitea:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- **Release v0.3.0:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.3.0`
-- **ZIP:** `dist/levoit-classic-300s-esphome-0.3.0.zip`
+- **Release v0.3.1:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.3.1`
+- **ZIP:** `dist/levoit-classic-300s-esphome-0.3.1.zip`
 - **SHA-256:** en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP no contiene el firmware propietario, el dump, las particiones, el proyecto
   Ghidra ni credenciales; ese material se mantiene en privado en el entorno de análisis.

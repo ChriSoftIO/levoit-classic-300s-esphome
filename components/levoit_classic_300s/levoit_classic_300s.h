@@ -36,7 +36,7 @@ namespace esphome {
 namespace levoit_classic_300s {
 
 /// Version reported in the boot log and in the diagnostic text sensor.
-static constexpr const char *COMPONENT_VERSION = "0.3.0";
+static constexpr const char *COMPONENT_VERSION = "0.3.1";
 
 /// Work modes reported by the MCU in status byte p[16].
 enum class WorkMode : uint8_t {
