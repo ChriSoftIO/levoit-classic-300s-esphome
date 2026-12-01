@@ -20,13 +20,15 @@ comparte con el ACK/reply. El checksum se calcula automáticamente con
 | Consultar estado | `0x4084` | — | `A5 22 01 04 00 6E 01 84 40 00` | `A5-12 len=20` (STATUS) | Todo el STATUS | **Alta** |
 | Sync preamble | `0xA129` | `01 00 00 00 00 00` | `A5 22 04 0A 00 5E 01 29 A1 00 01 00 00 00 00 00` | ACK corto | — | **Alta** (comando); **baja** (propósito) |
 
-> **Humedad objetivo en el componente (v0.1.1):** el firmware original no usa
+> **Humedad objetivo en el componente (v0.2.0):** el firmware original no usa
 > `0xA2E8` para los cambios de objetivo del usuario. En AUTO y SLEEP el objetivo
 > viaja en el comando de modo (`0x4080`/`0x4082`) con la banda `TT LL HH 09 05 01`.
-> El componente sigue esa ruta y rechaza el cambio si el aparato está apagado, en
-> MANUAL o sin agua. `0xA2E8` queda documentado como comando de bajo nivel, pero
-> no se envía desde el `number`. La restricción de MANUAL/apagado está respaldada
-> por las cadenas del firmware original, no por una traza física propia.
+> El componente sigue esa ruta. El `number` **acepta y guarda** el objetivo en
+> cualquier modo; si el aparato está apagado o en MANUAL no envía nada al MCU y lo
+> aplica al encender o al pasar a AUTO/SLEEP. `0xA2E8` queda documentado como
+> comando de bajo nivel, pero no se envía desde el `number`. La restricción de
+> MANUAL/apagado está respaldada por las cadenas del firmware original, no por una
+> traza física propia.
 
 ## Comandos de fábrica no expuestos
 

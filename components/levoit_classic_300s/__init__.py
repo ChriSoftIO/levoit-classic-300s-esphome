@@ -12,6 +12,7 @@ import esphome.config_validation as cv
 from esphome import automation
 from esphome.components import binary_sensor, sensor, text_sensor, uart
 from esphome.const import (
+    CONF_DISABLED_BY_DEFAULT,
     CONF_ID,
     CONF_NAME,
     STATE_CLASS_MEASUREMENT,
@@ -80,6 +81,13 @@ LevoitClassic300S = levoit_classic_300s_ns.class_(
 )
 
 # Sensor helpers with the units and classes used by the appliance.
+def _hidden_by_default(schema):
+    """Disable the entity in Home Assistant until the user enables it."""
+    return schema.extend(
+        {cv.Optional(CONF_DISABLED_BY_DEFAULT, default=True): cv.boolean}
+    )
+
+
 CURRENT_HUMIDITY_SCHEMA = sensor.sensor_schema(
     unit_of_measurement=UNIT_PERCENT,
     accuracy_decimals=0,
@@ -87,11 +95,14 @@ CURRENT_HUMIDITY_SCHEMA = sensor.sensor_schema(
     state_class=STATE_CLASS_MEASUREMENT,
     icon="mdi:water-percent",
 )
-TARGET_HUMIDITY_SCHEMA = sensor.sensor_schema(
-    unit_of_measurement=UNIT_PERCENT,
-    accuracy_decimals=0,
-    state_class=STATE_CLASS_MEASUREMENT,
-    icon="mdi:water-percent",
+TARGET_HUMIDITY_SCHEMA = _hidden_by_default(
+    sensor.sensor_schema(
+        unit_of_measurement=UNIT_PERCENT,
+        accuracy_decimals=0,
+        state_class=STATE_CLASS_MEASUREMENT,
+        entity_category="diagnostic",
+        icon="mdi:water-percent",
+    )
 )
 TEMPERATURE_SCHEMA = sensor.sensor_schema(
     unit_of_measurement=UNIT_CELSIUS,
@@ -116,11 +127,13 @@ RUN_HOURS_SCHEMA = sensor.sensor_schema(
     state_class=STATE_CLASS_TOTAL_INCREASING,
     icon="mdi:clock-outline",
 )
-DIAGNOSTIC_COUNTER_SCHEMA = sensor.sensor_schema(
-    accuracy_decimals=0,
-    state_class=STATE_CLASS_TOTAL_INCREASING,
-    entity_category="diagnostic",
-    icon="mdi:counter",
+DIAGNOSTIC_COUNTER_SCHEMA = _hidden_by_default(
+    sensor.sensor_schema(
+        accuracy_decimals=0,
+        state_class=STATE_CLASS_TOTAL_INCREASING,
+        entity_category="diagnostic",
+        icon="mdi:counter",
+    )
 )
 
 POWER_BINARY_SCHEMA = binary_sensor.binary_sensor_schema(
@@ -142,22 +155,32 @@ TARGET_STOP_ACTIVE_BINARY_SCHEMA = binary_sensor.binary_sensor_schema(
 ERROR_BINARY_SCHEMA = binary_sensor.binary_sensor_schema(
     device_class="problem", icon="mdi:alert-circle"
 )
-COMM_OK_BINARY_SCHEMA = binary_sensor.binary_sensor_schema(
-    device_class="connectivity",
-    entity_category="diagnostic",
-    icon="mdi:lan-connect",
+COMM_OK_BINARY_SCHEMA = _hidden_by_default(
+    binary_sensor.binary_sensor_schema(
+        device_class="connectivity",
+        entity_category="diagnostic",
+        icon="mdi:lan-connect",
+    )
 )
 
-MODE_TEXT_SCHEMA = text_sensor.text_sensor_schema(icon="mdi:cog")
-ERROR_TEXT_SCHEMA = text_sensor.text_sensor_schema(icon="mdi:alert-circle")
-COMM_STATE_TEXT_SCHEMA = text_sensor.text_sensor_schema(
-    entity_category="diagnostic", icon="mdi:lan-connect"
+MODE_TEXT_SCHEMA = _hidden_by_default(
+    text_sensor.text_sensor_schema(entity_category="diagnostic", icon="mdi:cog")
 )
-COMPONENT_VERSION_TEXT_SCHEMA = text_sensor.text_sensor_schema(
-    entity_category="diagnostic", icon="mdi:tag"
+ERROR_TEXT_SCHEMA = _hidden_by_default(
+    text_sensor.text_sensor_schema(entity_category="diagnostic", icon="mdi:alert-circle")
 )
-FRAME_TEXT_SCHEMA = text_sensor.text_sensor_schema(
-    entity_category="diagnostic", icon="mdi:code-braces"
+COMM_STATE_TEXT_SCHEMA = _hidden_by_default(
+    text_sensor.text_sensor_schema(
+        entity_category="diagnostic", icon="mdi:lan-connect"
+    )
+)
+COMPONENT_VERSION_TEXT_SCHEMA = _hidden_by_default(
+    text_sensor.text_sensor_schema(entity_category="diagnostic", icon="mdi:tag")
+)
+FRAME_TEXT_SCHEMA = _hidden_by_default(
+    text_sensor.text_sensor_schema(
+        entity_category="diagnostic", icon="mdi:code-braces"
+    )
 )
 
 CONFIG_SCHEMA = cv.All(

@@ -1,14 +1,14 @@
 # Resultados de compilación y pruebas
 
 **Fecha:** 2026-12-01 (CET)
-**Versión del componente:** `0.1.1`
+**Versión del componente:** `0.2.0`
 **Entorno:** ESPHome 2026.11.1, Python 3.13, host Linux (contenedor Hermes), toolchain ESP32.
 
 > **Aviso:** no se ha capturado el UART real ni se ha flasheado el aparato desde
 > este entorno. El usuario ha realizado una primera prueba física básica; el
-> arreglo de humedad objetivo de 0.1.1 está validado en host/simulador, pero
-> queda pendiente de confirmación en el aparato. Los resultados de abajo son de
-> host, simulación y compilación.
+> arreglo de humedad objetivo está validado en host/simulador, pero queda
+> pendiente de confirmación en el aparato. Los resultados de abajo son de host,
+> simulación y compilación.
 
 ## 1. Configuración YAML
 
@@ -22,9 +22,9 @@
 ### Ejemplo completo
 
 ```text
-INFO Build Info: config_hash=0x4df4aa96 build_time_str=2026-12-01 21:46:39 +0100
+INFO Build Info: config_hash=0x0e4c6edd build_time_str=2026-12-01 22:24:54 +0100
 RAM:   [==        ]  24.4% (used 44168 bytes from 180736 bytes)
-Flash: [=====     ]  47.8% (used 876229 bytes from 1835008 bytes)
+Flash: [=====     ]  47.8% (used 876345 bytes from 1835008 bytes)
 INFO Successfully compiled program.
 ```
 
@@ -37,9 +37,9 @@ Artefactos:
 ### Diagnóstico pasivo
 
 ```text
-INFO Build Info: config_hash=0x925d1cc2 build_time_str=2026-12-01 21:48:18 +0100
+INFO Build Info: config_hash=0xca0416b0 build_time_str=2026-12-01 22:25:01 +0100
 RAM:   [==        ]  24.0% (used 43448 bytes from 180736 bytes)
-Flash: [=====     ]  46.6% (used 854473 bytes from 1835008 bytes)
+Flash: [=====     ]  46.6% (used 855653 bytes from 1835008 bytes)
 INFO Successfully compiled program.
 ```
 
@@ -59,11 +59,14 @@ sensores.
 ```text
 $ tests/run_host_test.sh 8
 ...
-[21:46:49][I][levoit_classic_300s:696]: Target humidity set to 55% in AUTO mode
-[21:46:49][D][levoit_classic_300s:441]: TX id=6 len=10 frame=A5 22 06 0A 00 B3 01 80 40 00 37 32 3C 09 05 01
-[21:46:49][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=6
+[22:27:51][I][levoit_classic_300s:706]: Target humidity set to 55% in AUTO mode
+[22:27:51][D][levoit_classic_300s:447]: TX id=7 len=10 frame=A5 22 07 0A 00 B2 01 80 40 00 37 32 3C 09 05 01
+[22:27:51][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=7
+...
+[22:27:53][I][levoit_classic_300s:683]: Target humidity stored: 60% (MANUAL mode does not use it; will apply in AUTO/SLEEP)
 HOST TEST: PASS (status frame received and decoded)
 TARGET TEST: PASS (target humidity sent as 0x4080 in AUTO)
+MANUAL TARGET TEST: PASS (target stored in MANUAL without sending)
 ```
 
 - El binario host se ejecuta contra `tools/mcu_simulator.py` por PTY.
@@ -106,6 +109,6 @@ SAFETY TEST: PASS (power-on blocked with water empty)
 
 El componente está **implementado**, **compila para ESP32** y **validado en host y
 simulación**. Hay una primera prueba física básica del usuario; el cambio de
-humedad objetivo de 0.1.1 está validado en el simulador, pero no en el aparato.
-Las pruebas físicas completas quedan pendientes de autorización, mediciones y
-captura UART (ver `docs/pending.md`).
+humedad objetivo está validado en el simulador (AUTO/SLEEP y guardado en MANUAL),
+pero no en el aparato. Las pruebas físicas completas quedan pendientes de
+autorización, mediciones y captura UART (ver `docs/pending.md`).

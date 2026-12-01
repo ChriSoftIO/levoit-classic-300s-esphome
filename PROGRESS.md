@@ -1,8 +1,8 @@
 # PROGRESS — Levoit Classic 300S / ESPHome
 
-**Versión del componente:** `0.1.1`
+**Versión del componente:** `0.2.0`
 **Fecha de esta actualización:** 2026-12-01
-**Estado global:** prototipo 0.1.1; primera prueba física básica realizada; pendiente captura UART y verificación completa.
+**Estado global:** prototipo 0.2.0; primera prueba física básica realizada; humedad objetivo corregida y almacenable en cualquier modo; diagnóstico oculto por defecto y slider; pendiente captura UART y verificación completa.
 
 ## Fase actual
 
@@ -199,8 +199,8 @@ ejecutada.
 ## Publicación
 
 - Repositorio Gitea: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.1.1`
-- ZIP: `dist/levoit-classic-300s-esphome-0.1.1.zip`
+- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.2.0`
+- ZIP: `dist/levoit-classic-300s-esphome-0.2.0.zip`
 - SHA-256 del ZIP: en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP **no** incluye el dump, las particiones, el desensamblado, el proyecto Ghidra
   ni credenciales; ese material permanece en `/root/levoit/firmware_analysis/` y

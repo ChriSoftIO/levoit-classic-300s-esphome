@@ -66,6 +66,10 @@ hace falta para cerrar el proyecto. No se ha flasheado ni medido el aparato.
 | Prueba de display | Solo en host/simulador |
 | Prueba de luz nocturna | Solo en host/simulador |
 | Prueba de modos AUTO/SLEEP | Solo en host/simulador |
+| Objetivo guardado en MANUAL/apagado | Solo en host; falta confirmar en el MCU real que se aplica al pasar a AUTO/SLEEP |
+| Slider de humedad objetivo en HA | Validado en `esphome config`; falta verlo en Home Assistant real |
+| Diagnóstico oculto por defecto en HA | `disabled_by_default: true` generado; falta confirmar que HA lo respeta |
+| `comm_state = OK` en el logbook de HA | Entidad deshabilitada por defecto; falta confirmar que no aparece |
 
 ## 5. Seguridad
 

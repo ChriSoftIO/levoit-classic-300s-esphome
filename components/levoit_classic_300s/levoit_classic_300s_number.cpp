@@ -49,9 +49,8 @@ void LevoitClassic300SNumber::control(float value) {
       } else if (target > 80) {
         target = 80;
       }
-      const bool accepted = this->parent_->set_target_humidity(static_cast<uint8_t>(target));
-      this->publish_state(accepted ? static_cast<float>(target)
-                                   : static_cast<float>(this->parent_->target_humidity()));
+      this->parent_->set_target_humidity(static_cast<uint8_t>(target));
+      this->publish_state(static_cast<float>(this->parent_->desired_target_humidity()));
       break;
     }
 
@@ -76,7 +75,7 @@ void LevoitClassic300SNumber::update_state_() {
   }
   switch (this->type_) {
     case NumberType::TARGET_HUMIDITY:
-      this->publish_state(static_cast<float>(this->parent_->target_humidity()));
+      this->publish_state(static_cast<float>(this->parent_->desired_target_humidity()));
       break;
     case NumberType::TIMER_MINUTES:
       this->publish_state(static_cast<float>(this->parent_->timer_minutes()));

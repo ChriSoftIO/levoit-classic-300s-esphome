@@ -159,6 +159,10 @@ setup()
 - El componente guarda `auto_target_`, `manual_level_` y `sleep_target_` para
   reutilizarlos al cambiar de modo.
 - Si el aparato está apagado, en MANUAL, sin agua o aún no ha llegado el primer
-  STATUS, el cambio de objetivo se rechaza y el `number` vuelve al valor del
-  último STATUS. Un NACK también restaura ese valor.
+  STATUS, el cambio de objetivo **se guarda** en `desired_target_humidity_`; el
+  `number` muestra ese valor deseado. En MANUAL o apagado no se envía nada al MCU.
+- Al encender (si el modo es AUTO/SLEEP) o al pasar a AUTO/SLEEP, se envía el
+  objetivo guardado con `sync_preamble` + `0x4080`/`0x4082`.
+- El sensor `target_humidity` del hub muestra el valor **reportado** por el MCU
+  (`p[13]`), no el deseado; un NACK restaura el deseado al reportado.
 - La semántica exacta de los bytes `09 05 01` no está decodificada.

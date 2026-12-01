@@ -95,12 +95,13 @@ button:
     type: query_status
     name: "Query"
 
-interval:
-  - interval: 3s
+script:
+  - id: host_test_sequence
+    mode: single
     then:
+      - delay: 2s
       - switch.turn_on: power_switch
-  - interval: 5s
-    then:
+      - delay: 2s
       - number.set:
           id: target_number
           value: 55
@@ -111,4 +112,12 @@ interval:
           id: night_light
           brightness: 50%
       - switch.turn_on: display_switch
-      - switch.turn_on: stop_switch
+      - delay: 2s
+      - number.set:
+          id: target_number
+          value: 60
+
+interval:
+  - interval: 1s
+    then:
+      - script.execute: host_test_sequence

@@ -6,12 +6,12 @@ El ESP32 habla por UART con el microcontrolador SinOne SC92F84A del aparato medi
 el protocolo propietario **A5**; el MCU conserva los interlocks de seguridad y el
 ESPHome expone el estado y los controles en Home Assistant.
 
-> **Estado:** prototipo `0.1.1`. El componente compila para ESP32, pasa las pruebas
+> **Estado:** prototipo `0.2.0`. El componente compila para ESP32, pasa las pruebas
 > de host contra un simulador del MCU y valida la configuración YAML. Hay una
 > primera prueba física básica del usuario; el control de humedad objetivo se ha
-> corregido para usar el comando de modo en AUTO/SLEEP. **No se ha capturado aún
-> el UART real**: los pines, niveles eléctricos y algunos comandos siguen
-> pendientes de verificación física.
+> corregido y ahora se puede guardar en cualquier modo (en MANUAL se aplica al
+> pasar a AUTO/SLEEP). **No se ha capturado aún el UART real**: los pines, niveles
+> eléctricos y algunos comandos siguen pendientes de verificación física.
 
 ## Contenido
 
@@ -65,9 +65,21 @@ El ejemplo en español expone:
 - **Text sensors:** modo, código de error, estado de comunicación, versión del
   componente, última trama RX y última trama TX.
 - **Switches:** encendido, pantalla y parar al alcanzar objetivo.
-- **Numbers:** humedad objetivo (30–80 %) y temporizador (minutos).
+- **Numbers:** humedad objetivo (30–80 %, slider por defecto) y temporizador (minutos).
 - **Selects:** modo (AUTO/MANUAL/SLEEP) e intensidad de nebulización (1–9).
 - **Light:** luz nocturna, solo brillo (0–100 %).
+
+Notas de uso:
+
+- El `number` de humedad objetivo acepta el valor en cualquier modo. En AUTO/SLEEP
+  se envía al MCU; en MANUAL o con el aparato apagado se guarda y se aplica al
+  encender o al pasar a AUTO/SLEEP.
+- El sensor `target_humidity` muestra el valor **reportado** por el MCU; el
+  `number` muestra el valor deseado. Para evitar duplicados, el sensor se llama
+  «Humedad objetivo (reportada)» en el ejemplo y viene oculto por defecto.
+- Los sensores y textos de diagnóstico (`comm_state`, `comm_ok`, contadores,
+  versión y tramas) vienen **deshabilitados por defecto** en Home Assistant. Se
+  activan manualmente desde la entidad.
 - **Buttons:** reiniciar aviso de mantenimiento y consultar estado.
 - **Triggers:** pulsación larga del botón físico de 5 s y de 15 s.
 
@@ -104,8 +116,8 @@ Ver `docs/safety.md` para el detalle y las limitaciones.
 ## Repositorio y release
 
 - **Gitea:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- **Release v0.1.1:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.1.1`
-- **ZIP:** `dist/levoit-classic-300s-esphome-0.1.1.zip`
+- **Release v0.2.0:** `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.2.0`
+- **ZIP:** `dist/levoit-classic-300s-esphome-0.2.0.zip`
 - **SHA-256:** en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP no contiene el firmware propietario, el dump, las particiones, el proyecto
   Ghidra ni credenciales; ese material se mantiene en privado en el entorno de análisis.

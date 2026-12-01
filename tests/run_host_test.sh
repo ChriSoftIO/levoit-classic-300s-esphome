@@ -77,3 +77,10 @@ else
   echo "TARGET TEST: FAIL (target humidity was not sent as 0x4080)" >&2
   exit 1
 fi
+
+if grep -q "Target humidity stored: 60% (MANUAL mode does not use it" "$RUN_LOG"; then
+  echo "MANUAL TARGET TEST: PASS (target stored in MANUAL without sending)"
+else
+  echo "MANUAL TARGET TEST: FAIL (target was not stored in MANUAL)" >&2
+  exit 1
+fi

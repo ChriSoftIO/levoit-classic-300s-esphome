@@ -36,7 +36,7 @@ namespace esphome {
 namespace levoit_classic_300s {
 
 /// Version reported in the boot log and in the diagnostic text sensor.
-static constexpr const char *COMPONENT_VERSION = "0.1.1";
+static constexpr const char *COMPONENT_VERSION = "0.2.0";
 
 /// Work modes reported by the MCU in status byte p[16].
 enum class WorkMode : uint8_t {
@@ -133,7 +133,7 @@ class LevoitClassic300S : public Component, public uart::UARTDevice {
   void set_stop_at_target(bool on);
   void set_timer_logo(bool on);
   void set_manual_level(uint8_t level);           // 1..9
-  bool set_target_humidity(uint8_t percent);      // 30..80; AUTO/SLEEP only
+  bool set_target_humidity(uint8_t percent);      // 30..80; stored always, sent in AUTO/SLEEP
   void set_auto_target(uint8_t percent);          // 30..80, command 0x4080
   void set_sleep_target(uint8_t percent);         // 30..80, command 0x4082
   void set_mode(WorkMode mode, uint8_t target_or_level);
@@ -154,6 +154,7 @@ class LevoitClassic300S : public Component, public uart::UARTDevice {
   uint8_t auto_target() const { return this->auto_target_; }
   uint8_t sleep_target() const { return this->sleep_target_; }
   uint8_t target_humidity() const { return this->target_humidity_; }
+  uint8_t desired_target_humidity() const { return this->desired_target_humidity_; }
   uint8_t current_humidity() const { return this->current_humidity_; }
   int8_t temperature_c() const { return this->temperature_c_; }
   uint8_t output_level() const { return this->output_level_; }
@@ -284,6 +285,8 @@ class LevoitClassic300S : public Component, public uart::UARTDevice {
   bool stop_at_target_state_{false};
   uint8_t target_humidity_{0};
   uint8_t reported_target_humidity_{0};
+  uint8_t desired_target_humidity_{45};
+  bool desired_target_set_{false};
   uint8_t current_humidity_{0};
   int8_t temperature_c_{0};
   WorkMode work_mode_{WorkMode::UNKNOWN};

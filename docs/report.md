@@ -1,9 +1,9 @@
 # Informe de ingeniería inversa — Levoit Classic 300S
 
-**Versión del componente:** `0.1.0`
+**Versión del componente:** `0.2.0`
 **Fecha:** 2026-12-01
 **Autor:** Christopher / chrisoft.io (análisis realizado con Hermes + REA)
-**Estado:** prototipo compilado y validado en host; **sin pruebas físicas**.
+**Estado:** prototipo compilado y validado en host; primera prueba física básica realizada; pendiente captura UART y verificación completa.
 
 > Este informe distingue de forma expresa entre **confirmado** (evidencia en el
 > firmware o en pruebas reproducidas), **deducido** (conclusión razonable sin
@@ -339,7 +339,7 @@ Los detalles y las salidas exactas están en `docs/test_results.md`.
   estados, seguridad, flasheo, recuperación, pendientes, resultados).
 - Repositorio Gitea:
   `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- Release `v0.1.0` con ZIP y `SHA256SUMS`.
+- Release `v0.2.0` con ZIP y `SHA256SUMS`.
 - El firmware propietario, el dump, las particiones, el desensamblado y el proyecto
   Ghidra **no** se distribuyen; permanecen en el entorno privado de análisis.
 

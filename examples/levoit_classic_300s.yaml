@@ -71,7 +71,7 @@ levoit_classic_300s:
   current_humidity:
     name: "Humedad actual"
   target_humidity:
-    name: "Humedad objetivo"
+    name: "Humedad objetivo (reportada)"
   temperature:
     name: "Temperatura"
   night_light:
@@ -155,7 +155,7 @@ number:
     levoit_classic_300s_id: levoit
     type: target_humidity
     name: "Humedad objetivo"
-    mode: box
+    mode: slider
   - platform: levoit_classic_300s
     levoit_classic_300s_id: levoit
     type: timer

@@ -1,7 +1,7 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome.components import number
-from esphome.const import CONF_ID
+from esphome.const import CONF_ID, CONF_MODE
 
 from . import CONF_LEVOIT_CLASSIC_300S_ID, LevoitClassic300S
 
@@ -40,6 +40,11 @@ async def to_code(config):
     await number.register_number(
         var, config, min_value=min_value, max_value=max_value, step=step
     )
+
+    # The target humidity is easier to use as a slider; keep BOX if the user
+    # explicitly selected it.  The timer keeps the default AUTO mode.
+    if config[CONF_TYPE] == "target_humidity" and config[CONF_MODE] == "AUTO":
+        cg.add(var.traits.set_mode(number.NUMBER_MODES["SLIDER"]))
 
     parent = await cg.get_variable(config[CONF_LEVOIT_CLASSIC_300S_ID])
     cg.add(var.set_parent(parent))

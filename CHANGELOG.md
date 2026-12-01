@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.2.0] — 2026-12-01
+
+Mejoras de usabilidad tras la primera prueba física.
+
+### Añadido
+
+- La humedad objetivo se puede guardar en **cualquier modo**, también en MANUAL
+  o con el aparato apagado. En MANUAL no se envía al MCU; se aplica al pasar a
+  AUTO o SLEEP o al encender si el modo ya es AUTO/SLEEP.
+- El `number` de humedad objetivo usa **slider** por defecto (si no se especifica
+  `mode`); sigue siendo configurable como `box`.
+- Los sensores y textos de diagnóstico se crean **deshabilitados por defecto** en
+  Home Assistant (`disabled_by_default: true`), incluidos `comm_state`,
+  `comm_ok`, contadores, versión y tramas. Se pueden activar manualmente.
+- El sensor `target_humidity` del hub es ahora el valor **reportado** por el MCU;
+  el `number` muestra el objetivo deseado por el usuario.
+
+### Corregido
+
+- El cambio de objetivo en AUTO/SLEEP usa el comando de modo (`0x4080`/`0x4082`)
+  con la banda de histéresis, como el firmware original.
+- Un NACK restaura el objetivo reportado.
+- El estado optimista de power/modo evita rechazos mientras llega el STATUS.
+
 ## [0.1.1] — 2026-12-01
 
 Corrección del control de humedad objetivo detectada en la primera prueba física.

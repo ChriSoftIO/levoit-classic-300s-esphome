@@ -283,6 +283,8 @@ void LevoitClassic300S::handle_frame_(const std::vector<uint8_t> &frame) {
             // The MCU rejected the target change: restore the last reported
             // target so the number entity does not keep an optimistic value.
             this->target_humidity_ = this->reported_target_humidity_;
+            this->desired_target_humidity_ = this->reported_target_humidity_;
+            this->desired_target_set_ = false;
             state_reverted = true;
           }
           if (this->pending_command_ == CMD_AUTO_MODE ||
@@ -341,6 +343,10 @@ void LevoitClassic300S::handle_status_payload_(const uint8_t *p, size_t len) {
   this->mist_active_ = p[12] != 0;
   this->target_humidity_ = p[13];
   this->reported_target_humidity_ = p[13];
+  if (!this->desired_target_set_) {
+    this->desired_target_humidity_ = p[13];
+    this->desired_target_set_ = true;
+  }
   this->current_humidity_ = p[14];
   this->temperature_c_ = static_cast<int8_t>(p[15]);
   this->output_level_ = p[17];
@@ -603,6 +609,11 @@ void LevoitClassic300S::set_power(bool on) {
   if (!on) {
     this->mist_active_ = false;
     this->target_stop_active_ = false;
+  } else if (this->desired_target_set_ &&
+             this->desired_target_humidity_ != this->reported_target_humidity_ &&
+             (this->work_mode_ == WorkMode::AUTO || this->work_mode_ == WorkMode::SLEEP)) {
+    // Apply the target that was stored while the appliance was off.
+    this->set_target_humidity(this->desired_target_humidity_);
   }
 }
 
@@ -654,33 +665,33 @@ bool LevoitClassic300S::set_target_humidity(uint8_t percent) {
     percent = 80;
   }
 
-  // The stock firmware refuses this setting unless the appliance is running
-  // and in AUTO or SLEEP.  In MANUAL the target humidity is not applicable.
+  // The number entity can always store a target, even when the appliance is
+  // off or in MANUAL.  MANUAL does not use a humidity target; the stored value
+  // is applied when the user switches to AUTO or SLEEP.
+  this->desired_target_humidity_ = percent;
+  this->desired_target_set_ = true;
+
   if (!this->got_first_status_) {
-    ESP_LOGW(TAG, "Target humidity ignored: waiting for the first status frame");
-    this->publish_target_humidity_();
-    return false;
+    ESP_LOGI(TAG, "Target humidity stored: %u%% (waiting for first status)", static_cast<unsigned>(percent));
+    return true;
   }
   if (!this->power_state_) {
-    ESP_LOGW(TAG, "Target humidity ignored: appliance is off");
-    this->publish_target_humidity_();
-    return false;
+    ESP_LOGI(TAG, "Target humidity stored: %u%% (appliance is off; will apply on power-on)", static_cast<unsigned>(percent));
+    return true;
   }
   if (this->work_mode_ == WorkMode::MANUAL) {
-    ESP_LOGW(TAG, "Target humidity ignored: MANUAL mode cannot set target humidity");
-    this->publish_target_humidity_();
-    return false;
+    ESP_LOGI(TAG, "Target humidity stored: %u%% (MANUAL mode does not use it; will apply in AUTO/SLEEP)",
+             static_cast<unsigned>(percent));
+    return true;
   }
   if (this->work_mode_ != WorkMode::AUTO && this->work_mode_ != WorkMode::SLEEP) {
-    ESP_LOGW(TAG, "Target humidity ignored: current mode is unknown");
-    this->publish_target_humidity_();
-    return false;
+    ESP_LOGI(TAG, "Target humidity stored: %u%% (mode unknown; will apply in AUTO/SLEEP)", static_cast<unsigned>(percent));
+    return true;
   }
   if (this->block_mist_without_water_ && (this->water_empty_ || this->tank_removed_)) {
-    ESP_LOGW(TAG, "Target humidity ignored: water_empty=%s tank_removed=%s",
-             YESNO(this->water_empty_), YESNO(this->tank_removed_));
-    this->publish_target_humidity_();
-    return false;
+    ESP_LOGW(TAG, "Target humidity stored: %u%% (water_empty=%s tank_removed=%s; not sent)",
+             static_cast<unsigned>(percent), YESNO(this->water_empty_), YESNO(this->tank_removed_));
+    return true;
   }
 
   // In AUTO/SLEEP the target travels inside the mode command
@@ -692,7 +703,6 @@ bool LevoitClassic300S::set_target_humidity(uint8_t percent) {
   } else {
     this->set_sleep_target(percent);
   }
-  this->target_humidity_ = percent;
   ESP_LOGI(TAG, "Target humidity set to %u%% in %s mode", static_cast<unsigned>(percent),
            this->mode_to_str_(this->work_mode_));
   return true;
@@ -755,15 +765,16 @@ void LevoitClassic300S::set_mode(WorkMode mode, uint8_t target_or_level) {
   }
 
   this->send_mode_sync_preamble();
+  const uint8_t target = this->desired_target_set_ ? this->desired_target_humidity_ : target_or_level;
   switch (mode) {
     case WorkMode::AUTO:
-      this->set_auto_target(target_or_level);
+      this->set_auto_target(target);
       break;
     case WorkMode::MANUAL:
       this->set_manual_level(target_or_level);
       break;
     case WorkMode::SLEEP:
-      this->set_sleep_target(target_or_level);
+      this->set_sleep_target(target);
       break;
     default:
       ESP_LOGW(TAG, "Refusing to set unknown work mode 0x%02X", static_cast<unsigned>(mode));
@@ -888,7 +899,7 @@ void LevoitClassic300S::update_run_hours_() {
 
 void LevoitClassic300S::publish_target_humidity_() {
   if (this->target_humidity_sensor_ != nullptr) {
-    this->target_humidity_sensor_->publish_state(this->target_humidity_);
+    this->target_humidity_sensor_->publish_state(this->reported_target_humidity_);
   }
   // The number platform listens to this callback and republishes the
   // authoritative value, so a rejected command does not leave the UI showing
@@ -901,7 +912,7 @@ void LevoitClassic300S::publish_status_() {
     this->current_humidity_sensor_->publish_state(this->current_humidity_);
   }
   if (this->target_humidity_sensor_ != nullptr) {
-    this->target_humidity_sensor_->publish_state(this->target_humidity_);
+    this->target_humidity_sensor_->publish_state(this->reported_target_humidity_);
   }
   if (this->temperature_sensor_ != nullptr) {
     this->temperature_sensor_->publish_state(this->temperature_c_);
