@@ -1,0 +1,114 @@
+esphome:
+  name: levoit-host-test
+
+host:
+
+logger:
+  level: DEBUG
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [levoit_classic_300s]
+
+uart:
+  id: a5_uart
+  port: __PTY__
+  baud_rate: 9600
+
+levoit_classic_300s:
+  id: levoit
+  uart_id: a5_uart
+  status_interval: 2s
+  command_timeout: 500ms
+  max_retries: 1
+  status_timeout: 6s
+  debug_frames: true
+
+  current_humidity:
+    name: "Humidity"
+  target_humidity:
+    name: "Target"
+  temperature:
+    name: "Temperature"
+  power:
+    name: "Power"
+  mode:
+    name: "Mode"
+  comm_state:
+    name: "Comm"
+  component_version:
+    name: "Version"
+  last_rx_frame:
+    name: "RX"
+  last_tx_frame:
+    name: "TX"
+
+switch:
+  - platform: levoit_classic_300s
+    id: power_switch
+    levoit_classic_300s_id: levoit
+    type: power
+    name: "Power switch"
+    restore_mode: DISABLED
+  - platform: levoit_classic_300s
+    id: display_switch
+    levoit_classic_300s_id: levoit
+    type: display
+    name: "Display switch"
+    restore_mode: DISABLED
+  - platform: levoit_classic_300s
+    id: stop_switch
+    levoit_classic_300s_id: levoit
+    type: stop_at_target
+    name: "Stop at target switch"
+    restore_mode: DISABLED
+
+number:
+  - platform: levoit_classic_300s
+    id: target_number
+    levoit_classic_300s_id: levoit
+    type: target_humidity
+    name: "Target number"
+
+select:
+  - platform: levoit_classic_300s
+    id: mode_select
+    levoit_classic_300s_id: levoit
+    type: mode
+    name: "Mode select"
+
+light:
+  - platform: levoit_classic_300s
+    id: night_light
+    levoit_classic_300s_id: levoit
+    name: "Night light"
+    gamma_correct: 1.0
+    restore_state: none
+    default_transition_length: 0s
+
+button:
+  - platform: levoit_classic_300s
+    id: query_button
+    levoit_classic_300s_id: levoit
+    type: query_status
+    name: "Query"
+
+interval:
+  - interval: 3s
+    then:
+      - switch.turn_on: power_switch
+  - interval: 5s
+    then:
+      - number.set:
+          id: target_number
+          value: 55
+      - select.set:
+          id: mode_select
+          option: "MANUAL"
+      - light.turn_on:
+          id: night_light
+          brightness: 50%
+      - switch.turn_on: display_switch
+      - switch.turn_on: stop_switch

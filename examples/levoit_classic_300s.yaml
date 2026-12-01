@@ -1,0 +1,193 @@
+# Example configuration for the Levoit Classic 300S replacement firmware.
+#
+# Hardware assumptions (verify on your unit before flashing):
+#   - ESP32-SOLO-1C module, 4 MB flash, single core.
+#   - A5 UART: ESP32 GPIO16 = RX, GPIO17 = TX, 9600 8N1, 3.3 V logic.
+#   - The ESP32 is only a network bridge; the SinOne SC92F84A MCU keeps the
+#     ultrasonic transducer, fan, water/tank sensors and display.
+#
+# Copy this file next to a secrets.yaml with the values referenced below.
+
+esphome:
+  name: levoit-classic300s
+  friendly_name: Levoit Classic 300S
+
+esp32:
+  board: esp32dev
+  variant: esp32
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_FREERTOS_UNICORE: "y"
+
+logger:
+  baud_rate: 0
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Levoit-300S Fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [levoit_classic_300s]
+
+uart:
+  id: a5_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+levoit_classic_300s:
+  id: levoit
+  uart_id: a5_uart
+  status_interval: 15s
+  command_timeout: 1500ms
+  max_retries: 2
+  status_timeout: 45s
+  fail_safe: true
+  block_on_water_empty: true
+  block_mist_without_water: true
+  debug_frames: false
+
+  current_humidity:
+    name: "Humedad actual"
+  target_humidity:
+    name: "Humedad objetivo"
+  temperature:
+    name: "Temperatura"
+  night_light:
+    name: "Nivel de luz nocturna"
+  output_level:
+    name: "Nivel de salida"
+  run_hours:
+    name: "Horas de funcionamiento"
+
+  power:
+    name: "Encendido"
+  tank_removed:
+    name: "Depósito retirado"
+  water_empty:
+    name: "Sin agua"
+  mist_active:
+    name: "Nebulización activa"
+  display:
+    name: "Pantalla"
+  target_stop_active:
+    name: "Parada por humedad objetivo"
+  error:
+    name: "Error"
+  comm_ok:
+    name: "Comunicación OK"
+
+  mode:
+    name: "Modo"
+  error_text:
+    name: "Código de error"
+  comm_state:
+    name: "Estado de comunicación"
+  component_version:
+    name: "Versión del componente"
+  last_rx_frame:
+    name: "Última trama RX"
+  last_tx_frame:
+    name: "Última trama TX"
+
+  tx_frames:
+    name: "Tramas TX"
+  rx_frames:
+    name: "Tramas RX"
+  checksum_errors:
+    name: "Errores de checksum"
+  rx_timeouts:
+    name: "Timeouts RX"
+  unknown_frames:
+    name: "Tramas desconocidas"
+  nacks:
+    name: "NACKs"
+  retries:
+    name: "Reintentos"
+  command_timeouts:
+    name: "Timeouts de comando"
+
+  on_power_button_hold_5s:
+    - logger.log: "Botón físico mantenido 5 s"
+  on_power_button_hold_15s:
+    - logger.log: "Botón físico mantenido 15 s"
+
+switch:
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: power
+    name: "Encendido"
+    restore_mode: DISABLED
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: display
+    name: "Pantalla"
+    restore_mode: DISABLED
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: stop_at_target
+    name: "Parar al alcanzar objetivo"
+    restore_mode: DISABLED
+
+number:
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: target_humidity
+    name: "Humedad objetivo"
+    mode: box
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: timer
+    name: "Temporizador"
+    unit_of_measurement: min
+    mode: box
+
+select:
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: mode
+    name: "Modo"
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: mist_level
+    name: "Intensidad de nebulización"
+
+light:
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    name: "Luz nocturna"
+    id: night_light
+    gamma_correct: 1.0
+    restore_state: none
+    default_transition_length: 0s
+
+button:
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: reset_maintenance
+    name: "Reiniciar aviso de mantenimiento"
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: query_status
+    name: "Consultar estado"

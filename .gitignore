@@ -1,0 +1,36 @@
+# Build and Python artifacts
+venv/
+**/.esphome/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+compile*.log
+clean.log
+pip.log
+ghidra_run.log
+
+# Ghidra project (large, local only)
+ghidra_project/
+
+# Third-party reference material (downloaded locally, not redistributed)
+reference/
+
+# Secrets (never commit real credentials)
+examples/secrets.yaml
+
+# Generated host-test configs (the templates are tracked)
+tests/host_test.yaml
+tests/host_test_safety.yaml
+
+# Proprietary firmware material: kept locally, never committed or distributed
+firmware_analysis/original/*
+firmware_analysis/extracted/*
+firmware_analysis/disassembly/*
+firmware_analysis/decompiled/*
+firmware_analysis/reports/*
+!firmware_analysis/README.md
+
+# Release artifacts (uploaded as Gitea release assets, not committed)
+dist/
+*.zip

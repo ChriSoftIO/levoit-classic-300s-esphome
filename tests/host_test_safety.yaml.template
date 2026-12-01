@@ -1,0 +1,51 @@
+esphome:
+  name: levoit-host-safety-test
+
+host:
+
+logger:
+  level: DEBUG
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [levoit_classic_300s]
+
+uart:
+  id: a5_uart
+  port: __PTY__
+  baud_rate: 9600
+
+levoit_classic_300s:
+  id: levoit
+  uart_id: a5_uart
+  status_interval: 2s
+  command_timeout: 500ms
+  max_retries: 1
+  status_timeout: 6s
+  debug_frames: true
+
+  current_humidity:
+    name: "Humidity"
+  power:
+    name: "Power"
+  water_empty:
+    name: "Water empty"
+  tank_removed:
+    name: "Tank removed"
+  comm_state:
+    name: "Comm"
+
+switch:
+  - platform: levoit_classic_300s
+    id: power_switch
+    levoit_classic_300s_id: levoit
+    type: power
+    name: "Power switch"
+    restore_mode: DISABLED
+
+interval:
+  - interval: 3s
+    then:
+      - switch.turn_on: power_switch

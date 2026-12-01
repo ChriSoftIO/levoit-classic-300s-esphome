@@ -1,0 +1,63 @@
+# Changelog
+
+## [0.1.0] — 2026-12-01
+
+Primer prototipo funcional del componente externo `levoit_classic_300s`.
+
+### Añadido
+
+- Hub `LevoitClassic300S` sobre `Component` + `UARTDevice`.
+- Parser incremental de tramas A5 (`0xA5`, tipo, id, longitud LE, checksum, payload).
+- Decodificación del STATUS completo de 20 bytes y de los eventos cortos `A5-02 len=5`.
+- Cola de comandos de 8 entradas con ACK/NACK, reintentos y timeouts.
+- Comandos: power, target humidity, night light, display, manual mode/mist level,
+  auto mode, sleep mode, stop-at-target, timer icon, query status y sync preamble.
+- Plataformas: `switch` (power/display/stop-at-target), `number` (target humidity,
+  timer), `select` (mode, mist level), `light` (night light, brightness only) y
+  `button` (reset maintenance, query status).
+- Sensores, binary sensors y text sensors de estado y diagnóstico.
+- Triggers `on_power_button_hold_5s` y `on_power_button_hold_15s`.
+- Modo pasivo de monitorización sin transmisión.
+- Lockout de arranque: ningún actuador hasta el primer STATUS.
+- Bloqueo de power-on y nebulización con depósito vacío/retirado.
+- Fail-safe: power OFF si se pierde el enlace durante `status_timeout`.
+- Contador de horas de funcionamiento persistente y botón de reinicio.
+- Temporizador local con logo en el MCU.
+
+### Herramientas
+
+- `tools/firmware_analyzer.py`: particiones, extracción, segmentos, strings y `l32r`.
+- `tools/protocol_decoder.py`: decodificación/codificación A5 con salida JSON.
+- `tools/mcu_simulator.py`: simulador del SC92F84A por PTY/TCP/script, con estados
+  de agua vacía y depósito retirado.
+- `tests/test_a5_protocol.cpp`: pruebas C++ del protocolo sin dependencias de ESPHome.
+- `tests/test_protocol.py`: 13 pruebas de tramas y simulador.
+- `tests/run_host_test.sh`: integración real del binario host contra el simulador.
+- `tests/run_host_test_safety.sh`: prueba de bloqueo con depósito vacío.
+
+### Análisis
+
+- Dump completo de 4 MiB identificado y preservado intacto.
+- Tabla de particiones extraída y app activa `Vesync-RTOS v3.0-831-ge75d2533b`.
+- ELF Xtensa reconstruido para Ghidra; inventario de 6977 funciones y 4015 cadenas.
+- Parser A5 localizado en `0x40121da0`, constructor de cabecera en `0x40121d30` y
+  `vesync_uart_send` en `0x401812c0`.
+- Bloque de funciones `humidifier_uart_*` localizado en `0x4017667c–0x4017717c`;
+  opcodes y payloads verificados con el `objdump` oficial de Espressif.
+
+### Validación
+
+- `esphome config`: válida.
+- `esphome compile` para ESP32: correcta.
+- Tests C++ y Python: correctos.
+- Integración host contra simulador: PASS.
+- Seguridad con depósito vacío: PASS.
+- Pruebas físicas: pendientes.
+
+### Limitaciones conocidas
+
+- Pines UART, niveles eléctricos y comportamiento real del MCU sin verificar en hardware.
+- El decompilador de Ghidra no es utilizable para este firmware Xtensa; el análisis
+  semántico se hizo con `objdump` y resolución propia de `l32r`.
+- El simulador deriva de la documentación A5, no de capturas reales.
+- No se ha flasheado ningún dispositivo ni se han modificado eFuses.
