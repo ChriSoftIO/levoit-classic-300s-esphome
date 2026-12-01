@@ -1,6 +1,6 @@
 # Informe de ingeniería inversa — Levoit Classic 300S
 
-**Versión del componente:** `0.2.0`
+**Versión del componente:** `0.3.0`
 **Fecha:** 2026-12-01
 **Autor:** Christopher / chrisoft.io (análisis realizado con Hermes + REA)
 **Estado:** prototipo compilado y validado en host; primera prueba física básica realizada; pendiente captura UART y verificación completa.
@@ -194,7 +194,7 @@ pines por defecto. Por tanto, el pinout sigue pendiente.
 | 15 | temperature | °C |
 | 16 | mode | 0=AUTO, 1=MANUAL, 2=SLEEP |
 | 17 | mist level | 1–9 |
-| 18 | night light | 0–100 |
+| 18 | night light | 0–100; 0=Off, 50=Media, 100=Alta (manual); valores intermedios aceptados |
 | 19 | error | `0x01`=E1 candidato, `0x02`=E2 no confirmado |
 
 ### 5.4. Comandos
@@ -216,6 +216,12 @@ pines por defecto. Por tanto, el pinout sigue pendiente.
 La tabla completa y la atribución están en `docs/commands.md` y
 `docs/protocol.md`.
 
+La luz nocturna tiene dos intensidades según el botón físico (**Media 50 %** y
+**Alta 100 %**, además de Off). El firmware no cuantiza el byte de brillo: la
+rutina pública `0x401744f0` lo limita a 0–100 y `0x40176850` lo envía tal cual;
+Taxom confirma que el MCU acepta valores intermedios. El componente expone un
+`select` de tres posiciones y mantiene la entidad `light` para brillo libre.
+
 ### 5.5. Eventos cortos
 
 | Payload | Significado |
@@ -234,7 +240,7 @@ La tabla completa y la atribución están en `docs/commands.md` y
 | Modo SLEEP | Select; `0x4082` con banda ±5 | Deducido (payload) |
 | Modo MANUAL | Select; `0xA260` con nivel 1–9 | Confirmado por firmware |
 | Nivel de niebla | Select/number; `0xA260` | Confirmado por firmware |
-| Luz nocturna | Light 0–100; `0xA003` | Confirmado por firmware |
+| Luz nocturna | Light 0–100 y select Apagada/Media/Alta; `0xA003` | Confirmado por firmware y manual |
 | Pantalla | Switch; `0xA105` (`0x00`/`0x64`) | Confirmado por firmware |
 | Parada por objetivo | Switch; `0xA5E5` | Confirmado por firmware |
 | Temporizador | Number; `0xA26A` para el icono; cuenta local | Deducido |

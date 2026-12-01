@@ -18,6 +18,7 @@ CONF_TYPE = "type"
 SELECT_TYPES = {
     "mode": SelectType.MODE,
     "mist_level": SelectType.MIST_LEVEL,
+    "night_light_mode": SelectType.NIGHT_LIGHT_MODE,
 }
 
 CONFIG_SCHEMA = select.select_schema(LevoitClassic300SSelect).extend(
@@ -34,6 +35,8 @@ async def to_code(config):
 
     if config[CONF_TYPE] == "mode":
         options = ["AUTO", "MANUAL", "SLEEP"]
+    elif config[CONF_TYPE] == "night_light_mode":
+        options = ["Apagada", "Media", "Alta"]
     else:
         options = [str(level) for level in range(1, 10)]
 

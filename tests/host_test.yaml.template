@@ -78,6 +78,11 @@ select:
     levoit_classic_300s_id: levoit
     type: mode
     name: "Mode select"
+  - platform: levoit_classic_300s
+    id: night_light_mode_select
+    levoit_classic_300s_id: levoit
+    type: night_light_mode
+    name: "Night light mode select"
 
 light:
   - platform: levoit_classic_300s
@@ -111,6 +116,10 @@ script:
       - light.turn_on:
           id: night_light
           brightness: 50%
+      - delay: 1s
+      - select.set:
+          id: night_light_mode_select
+          option: "Alta"
       - switch.turn_on: display_switch
       - delay: 2s
       - number.set:

@@ -64,7 +64,8 @@ hace falta para cerrar el proyecto. No se ha flasheado ni medido el aparato.
 | Prueba de horas de funcionamiento | Solo en host |
 | Prueba de mantenimiento | Solo en host |
 | Prueba de display | Solo en host/simulador |
-| Prueba de luz nocturna | Solo en host/simulador |
+| Prueba de luz nocturna | Solo en host/simulador; el manual oficial confirma 50/100/Off |
+| Prueba del selector Apagada/Media/Alta | Validado en host y `esphome config`; falta verlo en HA y en el aparato |
 | Prueba de modos AUTO/SLEEP | Solo en host/simulador |
 | Objetivo guardado en MANUAL/apagado | Solo en host; falta confirmar en el MCU real que se aplica al pasar a AUTO/SLEEP |
 | Slider de humedad objetivo en HA | Validado en `esphome config`; falta verlo en Home Assistant real |

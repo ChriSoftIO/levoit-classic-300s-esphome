@@ -115,7 +115,7 @@ Se recibe como `A5-12 len=20` (respuesta a `0x4084`) o como `A5-02 len=20`
 | 15 | Temperatura | `int8`, °C | **Alta** |
 | 16 | Modo | `0` AUTO, `1` MANUAL, `2` SLEEP | **Alta** |
 | 17 | Nivel | `0..9` (manual) | **Alta** |
-| 18 | Luz nocturna | `0..100` | **Alta** |
+| 18 | Luz nocturna | `0..100`; `0` Off, `50` Media, `100` Alta; valores intermedios aceptados | **Alta** |
 | 19 | Error | `0` sin error; `0x01` E1 candidato; `0x02` E2 candidato | **Media** |
 
 Ejemplo de STATUS (reply a `0x4084`):

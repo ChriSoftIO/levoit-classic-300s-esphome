@@ -166,3 +166,19 @@ setup()
 - El sensor `target_humidity` del hub muestra el valor **reportado** por el MCU
   (`p[13]`), no el deseado; un NACK restaura el deseado al reportado.
 - La semántica exacta de los bytes `09 05 01` no está decodificada.
+
+## 11. Luz nocturna
+
+| Preset | Valor `0xA003` | STATUS `p[18]` |
+|---|---|---|
+| Apagada | `00` | `0x00` |
+| Media | `32` | `0x32` |
+| Alta | `64` | `0x64` |
+
+- El botón físico del aparato cicla **Media → Alta → Apagada** (manual oficial).
+- El MCU acepta también valores intermedios 0–100; la entidad `light` los envía
+  tal cual y el firmware no los cuantiza.
+- El `select` `night_light_mode` ofrece los tres presets; al recibir un STATUS,
+  publica el preset más cercano: `0` → Apagada, `1–50` → Media, `51–100` → Alta.
+- El cambio desde el selector envía `0xA003` y publica el índice de forma
+  optimista; el STATUS siguiente confirma el nivel real.

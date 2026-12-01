@@ -10,7 +10,7 @@ comparte con el ACK/reply. El checksum se calcula automáticamente con
 |---|---|---|---|---|---|---|
 | Power | `0xA000` | `00` off / `01` on | `A5 22 01 05 00 90 01 00 A0 00 01` | ACK corto | Byte 7 | **Alta** |
 | Humedad objetivo | `0xA2E8` | `00 TT` (30–80) | `A5 22 01 06 00 6F 01 E8 A2 00 00 37` (55 %) | ACK corto | Byte 13 | **Alta** (trama); **no usado por el componente** (ver nota) |
-| Luz nocturna | `0xA003` | `01 BB` (0–100) | `A5 22 01 06 00 5A 01 03 A0 00 01 32` (50 %) | ACK corto | Byte 18 | **Alta** |
+| Luz nocturna | `0xA003` | `01 BB` (0–100; 0=Off, 50=Media, 100=Alta) | `A5 22 01 06 00 5A 01 03 A0 00 01 32` (50 %) | ACK corto | Byte 18 | **Alta**; valores intermedios aceptados |
 | Pantalla | `0xA105` | `00` off / `64` on | `A5 22 01 05 00 27 01 05 A1 00 64` | ACK corto; NACK `0x34` con valores intermedios | Byte 11 | **Alta** (ON/OFF); **media** (NACK) |
 | Modo manual / nivel | `0xA260` | `00 01 LL` (1–9) | `A5 22 01 07 00 27 01 60 A2 00 00 01 05` (nivel 5) | ACK corto | Bytes 16/17 | **Alta** |
 | Modo AUTO | `0x4080` | `TT LL HH 09 05 01`, `LL=TT-5`, `HH=TT+5` | `A5 22 01 0A 00 D6 01 80 40 00 2D 28 32 09 05 01` (45 %) | ACK corto | Byte 16 | **Alta** (payload); **media** (semántica de `09 05 01`) |
@@ -29,6 +29,12 @@ comparte con el ACK/reply. El checksum se calcula automáticamente con
 > comando de bajo nivel, pero no se envía desde el `number`. La restricción de
 > MANUAL/apagado está respaldada por las cadenas del firmware original, no por una
 > traza física propia.
+
+> **Luz nocturna en el componente (v0.3.0):** el manual oficial indica que el
+> botón físico cicla **50 %, 100 % y Off**. El `select` `night_light_mode`
+> expone esos tres presets (Apagada/Media/Alta) y envía `0xA003` con `00`, `32`
+> o `64`. La entidad `light` sigue disponible para cualquier brillo 0–100; el
+> firmware original no cuantiza el byte y el MCU acepta valores intermedios.
 
 ## Comandos de fábrica no expuestos
 

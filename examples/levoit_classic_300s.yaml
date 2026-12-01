@@ -172,6 +172,10 @@ select:
     levoit_classic_300s_id: levoit
     type: mist_level
     name: "Intensidad de nebulización"
+  - platform: levoit_classic_300s
+    levoit_classic_300s_id: levoit
+    type: night_light_mode
+    name: "Modo de luz nocturna"
 
 light:
   - platform: levoit_classic_300s

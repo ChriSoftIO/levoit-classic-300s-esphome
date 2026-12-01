@@ -28,6 +28,9 @@ void LevoitClassic300SSelect::dump_config() {
     case SelectType::MIST_LEVEL:
       type = "mist_level";
       break;
+    case SelectType::NIGHT_LIGHT_MODE:
+      type = "night_light_mode";
+      break;
   }
   ESP_LOGCONFIG(SELECT_TAG, "Levoit Classic 300S select: type=%s", type);
 }
@@ -58,6 +61,16 @@ void LevoitClassic300SSelect::control(size_t index) {
         return;
       }
       this->parent_->set_manual_level(static_cast<uint8_t>(index + 1));
+      break;
+    }
+
+    case SelectType::NIGHT_LIGHT_MODE: {
+      static const uint8_t PRESETS[3] = {0, 50, 100};
+      if (index >= 3) {
+        ESP_LOGW(SELECT_TAG, "Invalid night light preset index %u", static_cast<unsigned>(index));
+        return;
+      }
+      this->parent_->set_night_light(PRESETS[index]);
       break;
     }
   }
@@ -94,6 +107,19 @@ void LevoitClassic300SSelect::update_state_() {
       if (level >= 1 && level <= 9) {
         this->publish_state(static_cast<size_t>(level - 1));
       }
+      break;
+    }
+
+    case SelectType::NIGHT_LIGHT_MODE: {
+      // The MCU accepts any 0..100 brightness, but the physical button exposes
+      // only Off / 50 % / 100 %.  Map a custom brightness to the nearest preset
+      // so the selector stays meaningful if the light entity is used directly.
+      const uint8_t level = this->parent_->night_light_level();
+      size_t index = 0;
+      if (level > 0) {
+        index = (level <= 50) ? 1 : 2;
+      }
+      this->publish_state(index);
       break;
     }
   }

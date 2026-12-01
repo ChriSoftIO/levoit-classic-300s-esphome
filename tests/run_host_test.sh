@@ -91,3 +91,10 @@ else
   echo "MANUAL->AUTO TARGET TEST: FAIL (stored target was not applied in AUTO)" >&2
   exit 1
 fi
+
+if grep -q "03 A0 00 01 64" "$RUN_LOG"; then
+  echo "NIGHT LIGHT PRESET TEST: PASS (selector sent the 100% preset)"
+else
+  echo "NIGHT LIGHT PRESET TEST: FAIL (selector did not send the 100% preset)" >&2
+  exit 1
+fi

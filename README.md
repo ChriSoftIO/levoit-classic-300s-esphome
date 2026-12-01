@@ -6,7 +6,7 @@ El ESP32 habla por UART con el microcontrolador SinOne SC92F84A del aparato medi
 el protocolo propietario **A5**; el MCU conserva los interlocks de seguridad y el
 ESPHome expone el estado y los controles en Home Assistant.
 
-> **Estado:** prototipo `0.2.0`. El componente compila para ESP32, pasa las pruebas
+> **Estado:** prototipo `0.3.0`. El componente compila para ESP32, pasa las pruebas
 > de host contra un simulador del MCU y valida la configuración YAML. Hay una
 > primera prueba física básica del usuario; el control de humedad objetivo se ha
 > corregido y ahora se puede guardar en cualquier modo (en MANUAL se aplica al
@@ -44,7 +44,7 @@ g++ -std=c++17 -Wall -Wextra tests/test_a5_protocol.cpp -o /tmp/test_a5 && /tmp/
 python3 -m unittest discover -s tests -p "test_*.py" -v
 
 # 4. Integración real contra el simulador (PTY)
-tests/run_host_test.sh 12
+tests/run_host_test.sh 14
 
 # 5. Prueba de seguridad: depósito vacío, no debe enviarse un power-on
 tests/run_host_test_safety.sh 8
@@ -66,8 +66,9 @@ El ejemplo en español expone:
   componente, última trama RX y última trama TX.
 - **Switches:** encendido, pantalla y parar al alcanzar objetivo.
 - **Numbers:** humedad objetivo (30–80 %, slider por defecto) y temporizador (minutos).
-- **Selects:** modo (AUTO/MANUAL/SLEEP) e intensidad de nebulización (1–9).
-- **Light:** luz nocturna, solo brillo (0–100 %).
+- **Selects:** modo (AUTO/MANUAL/SLEEP), intensidad de nebulización (1–9) y modo
+  de luz nocturna (Apagada/Media/Alta).
+- **Light:** luz nocturna, solo brillo (0–100 %); permite valores personalizados.
 
 Notas de uso:
 
@@ -77,6 +78,10 @@ Notas de uso:
 - El sensor `target_humidity` muestra el valor **reportado** por el MCU; el
   `number` muestra el valor deseado. Para evitar duplicados, el sensor se llama
   «Humedad objetivo (reportada)» en el ejemplo y viene oculto por defecto.
+- La luz nocturna tiene dos intensidades según el botón físico: **Media (50 %)** y
+  **Alta (100 %)**, además de apagada. El `select` `night_light_mode` permite
+  elegirlas directamente; la entidad `light` sigue aceptando cualquier brillo
+  0–100 % (el MCU acepta valores intermedios).
 - Los sensores y textos de diagnóstico (`comm_state`, `comm_ok`, contadores,
   versión y tramas) vienen **deshabilitados por defecto** en Home Assistant. Se
   activan manualmente desde la entidad.

@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.3.0] — 2026-12-01
+
+Control directo de las dos intensidades de la luz nocturna.
+
+### Añadido
+
+- Nuevo `select` `night_light_mode` con tres opciones: **Apagada**, **Media**
+  (50 %) y **Alta** (100 %). Envía `0xA003` con `00`, `32` o `64`.
+- El selector refleja el nivel reportado en el STATUS (`p[18]`); si la luz se
+  ajusta a un brillo personalizado desde la entidad `light`, el selector muestra
+  el preset más cercano (≤ 50 % → Media, > 50 % → Alta).
+
+### Confirmado
+
+- El manual oficial del Classic 300S indica que el botón físico cicla
+  **50 %, 100 % y Off**.
+- El MCU acepta valores intermedios de brillo (0–100) por `0xA003`, además de los
+  dos presets; la entidad `light` sigue disponible para brillo personalizado.
+
 ## [0.2.0] — 2026-12-01
 
 Mejoras de usabilidad tras la primera prueba física.

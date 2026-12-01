@@ -1,7 +1,7 @@
 # Resultados de compilación y pruebas
 
 **Fecha:** 2026-12-01 (CET)
-**Versión del componente:** `0.2.0`
+**Versión del componente:** `0.3.0`
 **Entorno:** ESPHome 2026.11.1, Python 3.13, host Linux (contenedor Hermes), toolchain ESP32.
 
 > **Aviso:** no se ha capturado el UART real ni se ha flasheado el aparato desde
@@ -22,9 +22,9 @@
 ### Ejemplo completo
 
 ```text
-INFO Build Info: config_hash=0x0e4c6edd build_time_str=2026-12-01 22:24:54 +0100
-RAM:   [==        ]  24.4% (used 44168 bytes from 180736 bytes)
-Flash: [=====     ]  47.8% (used 876345 bytes from 1835008 bytes)
+INFO Build Info: config_hash=0x1c4f6ff6 build_time_str=2026-12-01 23:06:58 +0100
+RAM:   [==        ]  24.5% (used 44224 bytes from 180736 bytes)
+Flash: [=====     ]  47.8% (used 876605 bytes from 1835008 bytes)
 INFO Successfully compiled program.
 ```
 
@@ -57,24 +57,32 @@ sensores.
 ## 4. Integración host contra el simulador
 
 ```text
-$ tests/run_host_test.sh 12
+$ tests/run_host_test.sh 14
 ...
-[22:38:46][I][levoit_classic_300s:706]: Target humidity set to 55% in AUTO mode
-[22:38:46][D][levoit_classic_300s:447]: TX id=8 len=10 frame=A5 22 08 0A 00 B1 01 80 40 00 37 32 3C 09 05 01
-[22:38:46][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=8
+[23:04:15][I][levoit_classic_300s:706]: Target humidity set to 55% in AUTO mode
+[23:04:15][D][levoit_classic_300s:447]: TX id=8 len=10 frame=A5 22 08 0A 00 B1 01 80 40 00 37 32 3C 09 05 01
+[23:04:15][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=8
 ...
-[22:38:48][I][levoit_classic_300s:683]: Target humidity stored: 60% (MANUAL mode does not use it; will apply in AUTO/SLEEP)
+[23:04:16][D][levoit_classic_300s:447]: TX id=12 len=6 frame=A5 22 0C 06 00 1D 01 03 A0 00 01 64
+[23:04:16][D][levoit_classic_300s:252]: ACK for night_light (0xA003), id=12
 ...
-[22:38:50][D][levoit_classic_300s:447]: TX id=16 len=10 frame=A5 22 10 0A 00 9A 01 80 40 00 3C 37 41 09 05 01
-[22:38:50][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=16
+[23:04:18][I][levoit_classic_300s:683]: Target humidity stored: 60% (MANUAL mode does not use it; will apply in AUTO/SLEEP)
+...
+[23:04:20][D][levoit_classic_300s:447]: TX id=17 len=10 frame=A5 22 11 0A 00 99 01 80 40 00 3C 37 41 09 05 01
+[23:04:20][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=17
 HOST TEST: PASS (status frame received and decoded)
 TARGET TEST: PASS (target humidity sent as 0x4080 in AUTO)
 MANUAL TARGET TEST: PASS (target stored in MANUAL without sending)
 MANUAL->AUTO TARGET TEST: PASS (stored target applied when switching to AUTO)
+NIGHT LIGHT PRESET TEST: PASS (selector sent the 100% preset)
 ```
 
 - El binario host se ejecuta contra `tools/mcu_simulator.py` por PTY.
 - Se reciben ACK de los comandos y el STATUS de 20 bytes.
+- El selector `night_light_mode` envía `0xA003` con `64` (100 %) y el simulador
+  responde con ACK; el STATUS posterior reporta `p[18]=0x64`.
+- El manual oficial del Classic 300S confirma que el botón físico cicla
+  **50 %, 100 % y Off**; Taxom confirma que el MCU acepta valores intermedios.
 - **No** aparece el aviso `took a long time for an operation (101 ms)` tras el
   arreglo del `loop()`.
 
@@ -114,5 +122,7 @@ SAFETY TEST: PASS (power-on blocked with water empty)
 El componente está **implementado**, **compila para ESP32** y **validado en host y
 simulación**. Hay una primera prueba física básica del usuario; el cambio de
 humedad objetivo está validado en el simulador (AUTO/SLEEP y guardado en MANUAL),
-pero no en el aparato. Las pruebas físicas completas quedan pendientes de
+pero no en el aparato. El selector de luz nocturna (Apagada/Media/Alta) está
+validado en host; falta confirmar en el aparato que el MCU aplica 50/100 como
+espera el manual. Las pruebas físicas completas quedan pendientes de
 autorización, mediciones y captura UART (ver `docs/pending.md`).

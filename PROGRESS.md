@@ -1,8 +1,8 @@
 # PROGRESS — Levoit Classic 300S / ESPHome
 
-**Versión del componente:** `0.2.0`
+**Versión del componente:** `0.3.0`
 **Fecha de esta actualización:** 2026-12-01
-**Estado global:** prototipo 0.2.0; primera prueba física básica realizada; humedad objetivo corregida y almacenable en cualquier modo; diagnóstico oculto por defecto y slider; pendiente captura UART y verificación completa.
+**Estado global:** prototipo 0.3.0; primera prueba física básica realizada; humedad objetivo corregida y almacenable en cualquier modo; diagnóstico oculto por defecto, slider y selector de luz nocturna (Apagada/Media/Alta); pendiente captura UART y verificación completa.
 
 ## Fase actual
 
@@ -30,6 +30,7 @@ ejecutada.
 - [x] Tests C++ del protocolo, tests Python y tests de integración host.
 - [x] Prueba de seguridad con depósito vacío.
 - [x] Compilación ESP32 correcta (`firmware.factory.bin` y `firmware.ota.bin`).
+- [x] Selector de luz nocturna con presets Apagada/Media/Alta (v0.3.0).
 - [x] Documentación (`docs/`), README, CHANGELOG, LICENSE, VERSION y este PROGRESS.
 
 ## Tareas pendientes
@@ -49,6 +50,8 @@ ejecutada.
 - [ ] Realizar las primeras pruebas físicas en modo pasivo (solo lectura).
 - [ ] Probar el flasheo serie y la recuperación con el dump original.
 - [x] Crear el repositorio Gitea y publicar la versión 0.1.0 (sin firmware propietario).
+- [x] Publicar la versión 0.2.0 con objetivo en cualquier modo, slider y diagnóstico oculto.
+- [x] Publicar la versión 0.3.0 con selector de luz nocturna.
 - [x] Exportar el proyecto Ghidra/REA en privado (`firmware_analysis/reports/ghidra_project_Levoit_20261201.zip`).
 
 ## Hallazgos confirmados
@@ -77,7 +80,7 @@ ejecutada.
 - Funciones mapeadas:
   - `0x4017667c` → `set_power` (`0xA000`)
   - `0x40176758` → `set_tgt_humidity` (`0xA2E8`, rango 30–80)
-  - `0x40176850` → `set_nightlight_brightness` (`0xA003`)
+  - `0x40176850` → `set_nightlight_brightness` (`0xA003`); envía el byte de brillo tal cual, y la rutina pública `0x401744f0` lo limita a 0–100 (no lo cuantiza a 50/100).
   - `0x40176924` → `set_display` (`0xA105`)
   - `0x40176a00` → `set_manual_mode_lvl` (`0xA260`, nivel 1–9)
   - `0x40176b1c` → `set_auto_stop` (`0xA5E5`)
@@ -103,6 +106,7 @@ ejecutada.
 - STATUS completo: `A5-12 len=20` con payload que empieza por `01 84 40 00 0D 00 01 …`.
 - Eventos cortos `A5-02 len=5`: `01 02 D1 00 02` (pulsación ~5 s), `01 02 D1 00 03` (liberación), `01 03 D1 00 04` (pulsación ~15 s).
 - Arranque en frío documentado: `timer off` (`01 6A A2 00 00`) → `query status` (`01 84 40 00`) → STATUS → varios `01 29 A1` → `A5-02` STATUS.
+- Luz nocturna: el manual oficial indica que el botón físico cicla **50 %, 100 % y Off**; el MCU acepta además valores intermedios 0–100 por `0xA003` (confirmado por Taxom y por el firmware, que no cuantiza).
 
 ### Componente
 

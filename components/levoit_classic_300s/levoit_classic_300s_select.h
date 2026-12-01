@@ -15,6 +15,7 @@ namespace levoit_classic_300s {
 enum SelectType : uint8_t {
   MODE,
   MIST_LEVEL,
+  NIGHT_LIGHT_MODE,
 };
 
 class LevoitClassic300SSelect : public select::Select, public Component {
