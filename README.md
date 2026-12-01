@@ -44,7 +44,7 @@ g++ -std=c++17 -Wall -Wextra tests/test_a5_protocol.cpp -o /tmp/test_a5 && /tmp/
 python3 -m unittest discover -s tests -p "test_*.py" -v
 
 # 4. Integración real contra el simulador (PTY)
-tests/run_host_test.sh 10
+tests/run_host_test.sh 12
 
 # 5. Prueba de seguridad: depósito vacío, no debe enviarse un power-on
 tests/run_host_test_safety.sh 8
