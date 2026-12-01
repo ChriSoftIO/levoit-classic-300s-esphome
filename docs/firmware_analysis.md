@@ -28,6 +28,17 @@ La tabla está en `0x8000` (magic little-endian `AA 50`).
 | `historydata` | `0x330000` | `0x040000` | Histórico (no analizado) |
 | `log` | `0x370000` | `0x010000` | Log (no analizado) |
 
+### Bootloader
+
+| Dato | Valor |
+|---|---|
+| Offset | `0x001000` |
+| Imagen | 3 segmentos; longitud `0x4260`; entry `0x40080620` |
+| SHA-256 de la imagen | `99ce8426e53924e2ee9ce0ad75764f8468adf8df50eee6f9e62b4b45567e7de0` |
+| Hash embebido | Verificado en `0x5260`; la región posterior hasta `0x8000` es `0xFF` |
+| Firma Secure Boot | **No encontrada** en el dump (no hay bloque de firma RSA) |
+| SDK | ESP-IDF v4.2.2 (`/var/lib/jenkins/workspace/VesyncDeviceSDK-RTOS/sdk/esp-idf_v4.2.2/...`) |
+
 ## 3. Aplicación activa
 
 | Dato | Valor |
@@ -39,6 +50,7 @@ La tabla está en `0x8000` (magic little-endian `AA 50`).
 | Host de fábrica | `humidifierClassic300s.eu.factory.vesync.com` |
 | Framework | ESP-IDF / FreeRTOS (Vesync-RTOS) |
 | Imagen | `esp-image` con 5 segmentos |
+| Longitud de imagen | `0x141b90`; SHA-256 embebido `172ec38507ba8f37d2414c487568d555a94667b69fcd2ce47321561ffcbc4e84` en `0x2d1b90` |
 
 ### Segmentos
 
@@ -55,9 +67,13 @@ Entry point del ELF reconstruido: `0x40081048`.
 ## 4. Seguridad
 
 - El dump se lee sin cifrar y la app se desensambla: **no hay cifrado de flash
-  evidente en esta imagen**.
-- **No se ha leído el estado de los eFuses**: no se puede descartar Secure Boot ni
-  Flash Encryption. Antes de flashear hay que verificarlo.
+  evidente en esta imagen**. La app `ota_1` es texto plano y su hash embebido es
+  válido, lo que descarta Flash Encryption en este dump.
+- El bootloader es una imagen ESP-IDF v4.2.2 con hash SHA-256 válido y **sin bloque
+  de firma Secure Boot**; la región posterior al hash está borrada (`0xFF`).
+  Esto indica que Secure Boot **no está activo** en esta imagen, pero **no se ha
+  leído el estado de los eFuses**: no se puede descartar al 100 % sin acceso al
+  dispositivo. Antes de flashear hay que verificarlo con `espefuse.py summary`.
 - No se han modificado eFuses ni se ha intentado un boot alternativo.
 
 ## 5. Método de análisis
@@ -157,7 +173,8 @@ podría ser UART1 o UART2.
 ## 7. Framework, SDK y tareas
 
 - El firmware se identifica como **Vesync-RTOS v3.0-831**, sobre **ESP-IDF** y
-  **FreeRTOS**. La cadena de versión y el estilo del código lo confirman.
+  **FreeRTOS**. La cadena de versión y el estilo del código lo confirman. El
+  bootloader se compiló con **ESP-IDF v4.2.2** (rutas de Jenkins en las cadenas).
 - Se han identificado tareas de comunicación UART, Wi-Fi/nube, control y log, pero
   **no se ha reconstruido la tabla completa de tareas FreeRTOS** ni sus prioridades.
 - Las particiones `usercfg`, `historydata` y `log` no se han analizado; podrían
@@ -172,4 +189,5 @@ podría ser UART1 o UART2.
 - No hay captura UART real del aparato; el protocolo se ha verificado contra el
   firmware y la documentación pública, no contra una traza física.
 - No se han identificado los modelos de los sensores ni el pinout del módulo.
-- No se ha verificado Secure Boot/Flash Encryption leyendo eFuses.
+- No se ha verificado Secure Boot/Flash Encryption leyendo eFuses; el dump no
+  muestra firma de Secure Boot ni cifrado, pero los eFuses son la fuente definitiva.

@@ -49,6 +49,7 @@ ejecutada.
 - [ ] Realizar las primeras pruebas físicas en modo pasivo (solo lectura).
 - [ ] Probar el flasheo serie y la recuperación con el dump original.
 - [x] Crear el repositorio Gitea y publicar la versión 0.1.0 (sin firmware propietario).
+- [x] Exportar el proyecto Ghidra/REA en privado (`firmware_analysis/reports/ghidra_project_Levoit_20261201.zip`).
 
 ## Hallazgos confirmados
 
@@ -65,6 +66,8 @@ ejecutada.
   - `historydata` `0x330000` / `0x40000`
   - `log` `0x370000` / `0x10000`
 - La app activa es `ota_1` (`Vesync-RTOS_v3.0-831-ge75d2533b`), build del 26/06/2023.
+- Bootloader en `0x1000`: imagen ESP-IDF v4.2.2, 3 segmentos, longitud `0x4260`, entry `0x40080620`, SHA-256 embebido `99ce8426…`; la región posterior al hash está borrada (`0xFF`), sin bloque de firma Secure Boot.
+- La app `ota_1` es texto plano, longitud de imagen `0x141b90` y SHA-256 embebido `172ec385…`; esto descarta Flash Encryption en este dump. El estado de los eFuses sigue pendiente de lectura física.
 - Segmentos de la app: DROM `0x3f400020` (`0x283d0`), DRAM `0x3ffbdb60` (`0x37fc`), IRAM `0x40080000` (`0x441c`), IROM `0x400d0020` (`0xf71f8`), IRAM2 `0x4008441c` (`0x1a4fc`).
 - El parser A5 está en `0x40121da0`: comprueba magic `0xA5`, tipo, id, longitud little-endian, checksum y payload.
 - El constructor de cabecera está en `0x40121d30`: `[0]=0x01`, `[1..2]=longitud LE`, `[3]=tipo`, `[4..]=payload`.

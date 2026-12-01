@@ -113,6 +113,7 @@ Ver `docs/safety.md` para el detalle y las limitaciones.
 - `docs/hardware.md` — hardware conocido y nivel de confianza.
 - `docs/gpio_mapping.md` — GPIOs documentados y pendientes.
 - `docs/firmware_analysis.md` — análisis del dump y del código.
+- `docs/report.md` — informe completo de ingeniería inversa.
 - `docs/protocol.md` — protocolo A5 completo.
 - `docs/commands.md` — tabla de comandos y respuestas.
 - `docs/state_machine.md` — parser, cola, reintentos y sincronización.
@@ -120,6 +121,7 @@ Ver `docs/safety.md` para el detalle y las limitaciones.
 - `docs/flashing.md` — instalación paso a paso.
 - `docs/recovery.md` — recuperación del firmware original.
 - `docs/pending.md` — lo que falta por verificar físicamente.
+- `docs/test_results.md` — resultados de compilación y pruebas.
 
 ## Licencia y atribución
 

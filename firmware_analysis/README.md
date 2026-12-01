@@ -14,6 +14,16 @@ distribuye** con el componente: el firmware es propietario y el dump debe conser
 | `decompiled/` | Salida de Ghidra (no fiable: el decompilador Xtensa no funciona con este firmware) |
 | `reports/` | `functions.txt`, `strings.txt` y otros informes derivados |
 
+### Exportación del proyecto REA/Ghidra
+
+El proyecto Ghidra se ha exportado en privado a:
+
+- `firmware_analysis/reports/ghidra_project_Levoit_20261201.zip` (7.1 MB)
+- SHA-256: `11fd9404df9b24e76ad715e024e9c03297d68c6cb678e4d3117b951a87a7e0b6`
+
+No se incluye en el ZIP público ni en el repositorio: contiene el firmware
+propietario y el análisis derivado.
+
 ## Reglas
 
 - **No modificar** `original/levoit_full_flash.bin`.
