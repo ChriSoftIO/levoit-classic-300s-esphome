@@ -48,7 +48,7 @@ ejecutada.
 - [ ] Verificar Secure Boot / Flash Encryption antes de flashear.
 - [ ] Realizar las primeras pruebas físicas en modo pasivo (solo lectura).
 - [ ] Probar el flasheo serie y la recuperación con el dump original.
-- [ ] Crear el repositorio Gitea y publicar la versión (material privado aparte).
+- [x] Crear el repositorio Gitea y publicar la versión 0.1.0 (sin firmware propietario).
 
 ## Hallazgos confirmados
 
@@ -186,9 +186,21 @@ ejecutada.
 | Compilación ESP32 | `esphome compile examples/levoit_classic_300s.yaml` | `INFO Successfully compiled program.` |
 | Tests C++ | `g++ -std=c++17 -Wall -Wextra tests/test_a5_protocol.cpp` | `All A5 protocol tests passed` |
 | Tests Python | `python3 -m unittest discover -s tests -p "test_*.py" -v` | 13/13 OK |
-| Integración host | `tests/run_host_test.sh 10` | `HOST TEST: PASS` |
+| Integración host | `tests/run_host_test.sh 8` | `HOST TEST: PASS` |
 | Seguridad agua vacía | `tests/run_host_test_safety.sh 8` | `SAFETY TEST: PASS` |
+| Configuración YAML debug | `esphome config examples/levoit_debug.yaml` | `INFO Configuration is valid!` |
+| Compilación debug (sin plataformas) | `esphome compile examples/levoit_debug.yaml` | `INFO Successfully compiled program.` |
 | Pruebas físicas | — | Pendientes |
+
+## Publicación
+
+- Repositorio Gitea: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
+- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.1.0`
+- ZIP: `dist/levoit-classic-300s-esphome-0.1.0.zip` (61 archivos)
+- SHA-256 del ZIP: en `dist/SHA256SUMS` (se adjunta también en la release)
+- El ZIP **no** incluye el dump, las particiones, el desensamblado, el proyecto Ghidra
+  ni credenciales; ese material permanece en `/root/levoit/firmware_analysis/` y
+  `/root/levoit/ghidra_project/`.
 
 ## Próximos pasos
 
@@ -201,4 +213,4 @@ ejecutada.
 7. Probar comandos uno a uno con el aparato real, empezando por `query_status`.
 8. Validar las protecciones (agua vacía, depósito retirado, stop-at-target).
 9. Probar el flasheo serie y la recuperación con el dump original.
-10. Crear el repositorio Gitea y publicar la versión 0.1.0 (sin firmware propietario).
+10. Continuar con las pruebas físicas (fotos, continuidad, captura UART y autorización de flasheo).
