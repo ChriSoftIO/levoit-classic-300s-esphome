@@ -22,9 +22,9 @@
 ### Ejemplo completo
 
 ```text
-INFO Build Info: config_hash=0x4df4aa96 build_time_str=2026-12-01 01:10:33 +0100
-RAM:   [==        ]  24.4% (used 44160 bytes from 180736 bytes)
-Flash: [=====     ]  47.7% (used 875485 bytes from 1835008 bytes)
+INFO Build Info: config_hash=0x4df4aa96 build_time_str=2026-12-01 21:46:39 +0100
+RAM:   [==        ]  24.4% (used 44168 bytes from 180736 bytes)
+Flash: [=====     ]  47.8% (used 876229 bytes from 1835008 bytes)
 INFO Successfully compiled program.
 ```
 
@@ -37,9 +37,9 @@ Artefactos:
 ### Diagnóstico pasivo
 
 ```text
-INFO Build Info: config_hash=0x925d1cc2 build_time_str=2026-12-01 01:12:19 +0100
-RAM:   [==        ]  24.0% (used 43440 bytes from 180736 bytes)
-Flash: [=====     ]  46.6% (used 854301 bytes from 1835008 bytes)
+INFO Build Info: config_hash=0x925d1cc2 build_time_str=2026-12-01 21:48:18 +0100
+RAM:   [==        ]  24.0% (used 43448 bytes from 180736 bytes)
+Flash: [=====     ]  46.6% (used 854473 bytes from 1835008 bytes)
 INFO Successfully compiled program.
 ```
 
@@ -59,8 +59,11 @@ sensores.
 ```text
 $ tests/run_host_test.sh 8
 ...
-[01:10:02][I][levoit_classic_300s:364]: First status: power=NO mode=AUTO humidity=52% target=45% temp=21 C water_empty=NO tank_removed=NO
+[21:46:49][I][levoit_classic_300s:696]: Target humidity set to 55% in AUTO mode
+[21:46:49][D][levoit_classic_300s:441]: TX id=6 len=10 frame=A5 22 06 0A 00 B3 01 80 40 00 37 32 3C 09 05 01
+[21:46:49][D][levoit_classic_300s:252]: ACK for auto_mode (0x4080), id=6
 HOST TEST: PASS (status frame received and decoded)
+TARGET TEST: PASS (target humidity sent as 0x4080 in AUTO)
 ```
 
 - El binario host se ejecuta contra `tools/mcu_simulator.py` por PTY.
@@ -102,5 +105,7 @@ SAFETY TEST: PASS (power-on blocked with water empty)
 ## 7. Conclusión
 
 El componente está **implementado**, **compila para ESP32** y **validado en host y
-simulación**. No está validado en hardware real; las pruebas físicas quedan
-pendientes de autorización, mediciones y captura UART (ver `docs/pending.md`).
+simulación**. Hay una primera prueba física básica del usuario; el cambio de
+humedad objetivo de 0.1.1 está validado en el simulador, pero no en el aparato.
+Las pruebas físicas completas quedan pendientes de autorización, mediciones y
+captura UART (ver `docs/pending.md`).
