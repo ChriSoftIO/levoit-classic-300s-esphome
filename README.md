@@ -80,6 +80,10 @@ Notas de uso:
 - Los sensores y textos de diagnóstico (`comm_state`, `comm_ok`, contadores,
   versión y tramas) vienen **deshabilitados por defecto** en Home Assistant. Se
   activan manualmente desde la entidad.
+- Si actualizas desde una versión anterior, Home Assistant puede conservar esas
+  entidades ya habilitadas en su registro. Deshabilítalas una vez desde
+  **Ajustes → Entidades → entidad → Avanzado**; el `comm_state` dejará de
+  aparecer en el logbook.
 - **Buttons:** reiniciar aviso de mantenimiento y consultar estado.
 - **Triggers:** pulsación larga del botón físico de 5 s y de 15 s.
 
