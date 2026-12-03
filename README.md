@@ -6,13 +6,6 @@ El ESP32 habla por UART con el microcontrolador SinOne SC92F84A del aparato medi
 el protocolo propietario **A5**; el MCU conserva los interlocks de seguridad y el
 ESPHome expone el estado y los controles en Home Assistant.
 
-> **Estado:** prototipo `0.3.1`. El componente compila para ESP32, pasa las pruebas
-> de host contra un simulador del MCU y valida la configuración YAML. Hay una
-> primera prueba física básica del usuario; el control de humedad objetivo se ha
-> corregido y ahora se puede guardar en cualquier modo (en MANUAL se aplica al
-> pasar a AUTO/SLEEP). **No se ha capturado aún el UART real**: los pines, niveles
-> eléctricos y algunos comandos siguen pendientes de verificación física.
-
 ## Contenido
 
 | Ruta | Qué es |
