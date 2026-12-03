@@ -343,8 +343,8 @@ Los detalles y las salidas exactas están en `docs/test_results.md`.
 - Tests: `tests/`.
 - Documentación: `docs/` (hardware, GPIO, firmware, protocolo, comandos, máquina de
   estados, seguridad, flasheo, recuperación, pendientes, resultados).
-- Repositorio Gitea:
-  `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
+- Repositorio GitHub:
+  `https://github.com/ChriSoftIO/levoit-classic-300s-esphome`
 - Release `v0.3.1` con ZIP y `SHA256SUMS`.
 - El firmware propietario, el dump, las particiones, el desensamblado y el proyecto
   Ghidra **no** se distribuyen; permanecen en el entorno privado de análisis.

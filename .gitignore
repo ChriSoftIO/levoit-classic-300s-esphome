@@ -19,6 +19,7 @@ reference/
 
 # Secrets (never commit real credentials)
 examples/secrets.yaml
+current/
 
 # Generated host-test configs (the templates are tracked)
 tests/host_test.yaml

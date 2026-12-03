@@ -201,10 +201,41 @@ ejecutada.
 | Compilación debug (sin plataformas) | `esphome compile examples/levoit_debug.yaml` | `INFO Successfully compiled program.` |
 | Pruebas físicas | — | Pendientes |
 
+## Prueba de contenedor y YAML de hardware (2026-12-03)
+
+- Contenedor Podman `humidifier-esphome:test` con ESPHome desde el snapshot de
+  `hermes/esphome-humidifier`; `config` y compilación host correctos
+  (`config_hash=0x7a148380`).
+- HA aislada: `PASS: HA services, actual endpoint calls, delayed mode, local updates, rejected switch`.
+- YAML de hardware `examples/levoit_humidifier_hardware.yaml` válido y compilado
+  para ESP32 (`config_hash=0x212d587c`, RAM 25,6 %, flash 44,4 %).
+- Detalle y rutas del firmware en `docs/test_results_container.md`.
+- OTA real al Levoit: `OTA successful`; el dispositivo quedó
+  en ESPHome `2026.12.0-dev`, componente `0.3.1`, y el API anuncia
+  `HumidifierInfo` (rango 30–80, modos AUTO/MANUAL/SLEEP).
+- HA estándar sigue sin crear `humidifier.*`; las entidades existentes funcionan.
+- El dump original sigue intacto en `/root/.hermes/attachments/levoit.bin`.
+- Detalle en `docs/test_results_container.md`.
+
+## Corrección de actividad del humidificador (2026-12-03)
+
+- Causa: el `template.humidifier` del prototipo no publicaba `HumidifierState.active`;
+  HA recibía `active=False` y mostraba «Inactivo» aunque el aparato estuviera
+  nebulizando.
+- Cambio: `active:` opcional enlazado a un `binary_sensor`; requiere `power`.
+  En el YAML del Levoit se enlazó `levoit_mist_active`.
+- Verificación host: `LINKED_ACTIVE_PASS`, más `LINKED_REGRESSION_PASS` y
+  `TRAITS_MISMATCH_PASS`; 9 pruebas de validación y 4 subtests.
+- Firmware compilado (`config_hash=0xa114b769`, RAM 25,8 %, flash 47,7 %) y
+  actualizado por OTA al Levoit.
+- Post-OTA: API `HumidifierState(active=True)`; HA muestra `humidifying` con
+  70 % actual, objetivo 75 %, modo AUTO.
+- Repositorio beta: `https://github.com/ChriSoftIO/esphome-humidifier`.
+
 ## Publicación
 
-- Repositorio Gitea: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome`
-- Release: `http://10.0.10.157:3000/opencode/levoit-classic-300s-esphome/releases/tag/v0.3.1`
+- Repositorio GitHub: `https://github.com/ChriSoftIO/levoit-classic-300s-esphome`
+- Release: `https://github.com/ChriSoftIO/levoit-classic-300s-esphome/releases/tag/v0.3.1`
 - ZIP: `dist/levoit-classic-300s-esphome-0.3.1.zip`
 - SHA-256 del ZIP: en `dist/SHA256SUMS` (se adjunta también en la release)
 - El ZIP **no** incluye el dump, las particiones, el desensamblado, el proyecto Ghidra
